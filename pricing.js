@@ -723,11 +723,6 @@
         en: "One of the best store designers on the site.",
       },
       service: "متجر إلكتروني",
-      // الشغل اللي سلّمته للعميل (اختياري): url + الاسم بالعربي والإنجليزي
-      work: {
-        url: "https://logitex.sa/",
-        name: { ar: "متجر لوجيتكس الإلكتروني", en: "Logitex online store" },
-      },
       avatar: "imgs1/reviews/فيصل.jpg",
       link: "https://mostaql.com/u/Ahmed_Hassan_CZ/reviews/10236041",
     },
