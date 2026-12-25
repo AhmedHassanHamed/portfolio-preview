@@ -366,7 +366,7 @@ const T = {
    tech (التقنيات) ، en و ar (الاسم والوصف) */
 const PROJECTS = [
   {
-    img: "imgs1/shabaka.webp",
+    img: "project-shabaka.webp",
     live: "https://ahmedhassanhamed.github.io/shabaka/",
     label: "ahmedhassanhamed.github.io/shabaka",
     tag: { ar: "منصة كاملة", en: "Full platform" },
@@ -389,7 +389,7 @@ const PROJECTS = [
     ],
   },
   {
-    img: "imgs1/tanwir.webp",
+    img: "project-tanwir.webp",
     live: "https://ahmedhassanhamed.github.io/demos/tanwir/",
     label: "ahmedhassanhamed.github.io/demos/tanwir",
     tag: { ar: "منصة تخطيط", en: "Planning platform" },
@@ -412,7 +412,7 @@ const PROJECTS = [
     ],
   },
   {
-    img: "imgs1/cute-kids.webp",
+    img: "project-cute-kids.webp",
     live: "https://ahmedhassanhamed.github.io/demos/cute-kids-system.html",
     label: "ahmedhassanhamed.github.io/demos/cute-kids-system",
     tag: { ar: "نظام إدارة", en: "Management system" },
@@ -435,7 +435,7 @@ const PROJECTS = [
     ],
   },
   {
-    img: "imgs1/store.webp",
+    img: "project-store.webp",
     live: "https://ahmedhassanhamed.github.io/Shamaet-Nour-Store/",
     buy: "https://khamsat.com/programming/ecommerce-development-services/4490414-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%88%D8%A8%D8%B1%D9%85%D8%AC%D8%A9-%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D9%85%D8%AA%D8%AC%D8%B1-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A-%D9%88%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
     tag: { ar: "متجر شغّال", en: "Live store" },
@@ -458,7 +458,7 @@ const PROJECTS = [
     ],
   },
   {
-    img: "imgs1/eshraq.webp",
+    img: "project-eshraq.webp",
     live: "https://ahmedhassanhamed.github.io/demos/eshraq-optics.html",
     label: "ahmedhassanhamed.github.io/demos/eshraq-optics",
     tag: { ar: "نموذج تصميم", en: "Design mockup" },
@@ -481,7 +481,7 @@ const PROJECTS = [
     ],
   },
   {
-    img: "imgs1/abu-hussein.webp",
+    img: "project-abu-hussein.webp",
     live: "https://ahmedhassanhamed.github.io/demos/abu-hussein.html",
     label: "ahmedhassanhamed.github.io/demos/abu-hussein",
     tag: { ar: "نموذج تصميم", en: "Design mockup" },
@@ -504,7 +504,7 @@ const PROJECTS = [
     ],
   },
   {
-    img: "imgs1/cover.webp",
+    img: "project-cover.webp",
     live: "https://ahmedhassanhamed.github.io/Invoice_Generator/",
     buy: "https://khamsat.com/programming/custom-website-development/4472031-%D9%86%D8%B8%D8%A7%D9%85-%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D8%B9%D8%B1%D8%A8%D9%8A-%D9%88%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A-%D9%85%D8%B9-%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9-%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8-%D9%88%D9%88%D8%B6%D8%B9-%D9%84%D9%8A%D9%84%D9%8A",
     tag: { ar: "أداة جاهزة", en: "Web tool" },
@@ -527,7 +527,7 @@ const PROJECTS = [
     ],
   },
   {
-    img: "imgs1/CV.webp",
+    img: "project-cv.webp",
     live: "https://ahmedhassanhamed.github.io/CV_Builder",
     buy: "https://khamsat.com/designing/resume-design/4474137-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%B3%D9%8A%D8%B1%D8%A9-%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9-%D8%AC%D8%A7%D9%87%D8%B2%D8%A9-%D9%84%D9%84%D8%A5%D8%B1%D8%B3%D8%A7%D9%84-%D8%A8%D8%B5%D9%8A%D8%BA%D8%A9-pdf",
     tag: { ar: "أداة جاهزة", en: "Web tool" },
@@ -550,7 +550,7 @@ const PROJECTS = [
     ],
   },
   {
-    img: "imgs1/expense.webp",
+    img: "project-expense.webp",
     live: "https://ahmedhassanhamed.github.io/expense-tracker/",
     buy: "https://khamsat.com/programming/custom-website-development/4477123-%D9%85%D9%88%D9%82%D8%B9-%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D9%88%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%88%D9%81%D8%A7%D8%AA-%D8%A8%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A",
     tag: { ar: "أداة جاهزة", en: "Web tool" },
