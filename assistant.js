@@ -20,6 +20,13 @@
       key: "sb_publishable_8pKrfP5xe1DRe-Yz_l9Gug_iFe5DnqH",
       table: "portfolio_leads",
     },
+    // مسار الذكاء (اختياري): حط هنا رابط الـCloudflare Worker بعد ما تنشره.
+    // لو فاضي، الشات بيشتغل بالقواعد بس — مفيش أي كسر.
+    llm: {
+      url: "https://onyafowdxqsfszzjxqbk.supabase.co/functions/v1/portfolio_assistant",
+      timeout: 9000,
+      useLeadsKey: true, // لو الدالة محتاجة apikey (سوبابيز) بنبعت نفس مفتاح الموقع
+    },
   };
 
   /* ===== 2. الأسعار المنشورة على الموقع (مفيش أي رقم مخترع هنا) =====
@@ -124,6 +131,7 @@
       status: "أونلاين · الرد في أقل من 24 ساعة",
       ph: "اكتب هنا…",
       note: "بياناتك بتوصل لأحمد بس، مش بتظهر لحد تاني.",
+      llmNote: "المحادثة بتتم على مساعد ذكي، فمتبعتش بيانات حساسة (كروت أو باسوردات).",
       restart: "ابدأ من جديد",
       close: "اقفل",
       langBtn: "EN",
@@ -316,6 +324,7 @@
       status: "Online · replies within 24 hours",
       ph: "Type here…",
       note: "Your details go to Ahmed only. Nobody else sees them.",
+      llmNote: "This chat runs on an AI assistant, so don't send sensitive data (cards or passwords).",
       restart: "Start over",
       close: "Close",
       langBtn: "AR",
@@ -523,7 +532,7 @@
     return fresh();
   }
   function fresh() {
-    return { step: "start", type: null, answers: [], facts: {}, asked: {}, pending: null, name: "", phone: "", details: "", submitted: false, greeted: false };
+    return { step: "start", type: null, answers: [], facts: {}, asked: {}, pending: null, history: [], name: "", phone: "", details: "", submitted: false, greeted: false };
   }
   function save() {
     try {
@@ -602,7 +611,7 @@
     chipsWrap = el("div", "pa-chips");
     chipsWrap.hidden = true;
 
-    const note = el("p", "pa-note", t().note);
+    const note = el("p", "pa-note", llmEnabled() ? t().note + " " + t().llmNote : t().note);
 
     form = el("form", "pa-form");
     input = el("input");
@@ -1152,8 +1161,86 @@
     if (S.step === "start" || S.step === "confirm") return chips(t().types, (id) => pickType(id));
   }
 
+  /* ===== 9ج. مسار الذكاء (اختياري): لو الـWorker متظبط، الكلام غير المفهوم بيروحله ===== */
+  function llmEnabled() {
+    return !!(CFG.llm && CFG.llm.url);
+  }
+
+  function stateBrief() {
+    const parts = [];
+    if (S.type) parts.push("نوع الشغل: " + typeLabel(S.type));
+    if (S.answers && S.answers.length) parts.push("إجابات العميل: " + S.answers.map(function (a) { return a.a; }).join(" · "));
+    if (S.facts && S.facts.product) parts.push("المنتج: " + S.facts.product);
+    if (S.facts && S.facts.budget) parts.push("الميزانية: " + S.facts.budget);
+    return parts.join(" | ");
+  }
+
+  function remember(role, content) {
+    S.history = (S.history || []).concat([{ role: role, content: String(content).slice(0, 500) }]).slice(-12);
+    save();
+  }
+
+  function askLLM(text) {
+    if (!llmEnabled()) return Promise.resolve(null);
+    const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = setTimeout(function () { if (ctl) ctl.abort(); }, CFG.llm.timeout || 6000);
+    const messages = (S.history || []).slice(-8).concat([{ role: "user", content: text }]);
+    return fetch(CFG.llm.url, {
+      method: "POST",
+      headers: Object.assign(
+        { "Content-Type": "application/json" },
+        CFG.llm.headers || {},
+        CFG.llm.useLeadsKey && CFG.leads.key
+          ? { apikey: CFG.leads.key, Authorization: "Bearer " + CFG.leads.key }
+          : {}
+      ),
+      body: JSON.stringify({ messages: messages, state: stateBrief() }),
+      signal: ctl ? ctl.signal : undefined,
+    })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (!r.ok) return null;
+        return r.json();
+      })
+      .then(function (d) {
+        return d && d.reply ? d : null;
+      })
+      .catch(function () {
+        clearTimeout(timer);
+        return null;
+      });
+  }
+
+  function llmFallback(text, st) {
+    if (!llmEnabled()) return st === "start" ? offerTypes(t().noUnderstand) : say(t().help);
+    clearChips();
+    busy = true;
+    return askLLM(text).then(function (res) {
+      busy = false;
+      if (!res) return st === "start" ? offerTypes(t().noUnderstand) : say(t().help);
+      remember("assistant", res.reply);
+      return say(escapeHtml(res.reply)).then(function () {
+        if (res.type && S.type !== res.type) {
+          S.type = res.type;
+          S.answers = [];
+          S.step = "q";
+          save();
+        }
+        if (res.ready) {
+          S.step = "name";
+          save();
+          return say(t().askName);
+        }
+        if (res.type) return runStep();
+        if (st === "q") return reshowChips();
+        return chips(t().types, function (id) { pickType(id); });
+      });
+    });
+  }
+
   function onUserText(text) {
     bubble(escapeHtml(text), "user");
+    remember("user", text);
     const hit = detectType(text);
     const intents = detectAll(text);
     S.facts = extractFacts(text, S.facts || {});
@@ -1186,7 +1273,7 @@
       }
       return stepQuestion();
     }
-    if (st === "start") return offerTypes(t().noUnderstand);
+    if (st === "start" || st === "q") return llmFallback(text, st);
     if (st === "review") return say(t().reviewHint);
     if (st === "confirm") return confirmType(S.pending || "landing");
     return say(t().help);
