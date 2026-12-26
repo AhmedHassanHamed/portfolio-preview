@@ -1,0 +1,325 @@
+  <!doctype html>
+  <html lang="ar" dir="rtl">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>تواصل | أحمد حسن</title>
+      <meta
+        name="description"
+        content="أحمد حسن، مطوّر واجهات أمامية. مواقع ومتاجر وأدوات ويب متجاوبة بالعربية والإنجليزية، بأسعار ثابتة تبدأ من 27$."
+      />
+      <meta name="theme-color" content="#0f1226" />
+      <meta name="color-scheme" content="dark light" />
+      <meta name="author" content="Ahmed Hassan" />
+      <!-- يطبّق اللغة والثيم المحفوظين قبل الرسم، ويخفي المحتوى لحظة صغيرة لحد ما النصوص تتترجم (منعاً لوميض نص إنجليزي) -->
+      <script>
+        (function (d) {
+          try {
+            var t = localStorage.getItem("theme"),
+              l = localStorage.getItem("lang") || "ar";
+            d.dataset.theme = t === "light" ? "light" : "dark";
+            d.lang = l;
+            d.dir = l === "ar" ? "rtl" : "ltr";
+          } catch (e) {}
+          d.classList.add("i18n-pending");
+          setTimeout(function () {
+            d.classList.remove("i18n-pending");
+          }, 3000);
+        })(document.documentElement);
+      </script>
+      <link
+        rel="canonical"
+        href="https://ahmedhassanhamed.github.io/AhmedHassanHamed/contact.html"
+      />
+      <meta property="og:type" content="website" />
+      <meta property="og:locale" content="ar_EG" />
+      <meta property="og:locale:alternate" content="en_US" />
+      <meta property="og:site_name" content="Ahmed Hassan" />
+      <meta property="og:title" content="تواصل | أحمد حسن" />
+      <meta
+        property="og:description"
+        content="كلّم أحمد حسن على واتساب أو الإيميل، أو شوف حسابه على خمسات ومستقل ونفذلي."
+      />
+      <meta
+        property="og:url"
+        content="https://ahmedhassanhamed.github.io/AhmedHassanHamed/contact.html"
+      />
+      <meta
+        property="og:image"
+        content="https://ahmedhassanhamed.github.io/AhmedHassanHamed/imgs1/og-share.jpg"
+      />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:alt" content="أحمد حسن، مطوّر واجهات أمامية" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content="تواصل | أحمد حسن" />
+      <meta
+        name="twitter:description"
+        content="كلّم أحمد حسن على واتساب أو الإيميل، أو شوف حسابه على خمسات ومستقل ونفذلي."
+      />
+      <meta
+        name="twitter:image"
+        content="https://ahmedhassanhamed.github.io/AhmedHassanHamed/imgs1/og-share.jpg"
+      />
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet"
+      />
+      <!-- بيانات منظّمة لمحركات البحث (الاسم والمهنة وحساباتك) -->
+      <link rel="icon" href="imgs1/Ahmed.jpeg" />
+      <!-- ترتيب الملفات مهم: style.css ثم pricing.css ثم script.js ثم pricing.js -->
+      <link rel="stylesheet" href="style.css" />
+      <link rel="stylesheet" href="pricing.css" />
+      <link rel="stylesheet" href="premium.css" />
+      <link rel="stylesheet" href="luxe.css" />
+      <link rel="stylesheet" href="agency.css" />
+      <link rel="stylesheet" href="assistant.css" />
+      <script src="script.js" defer></script>
+      <script src="pricing.js" defer></script>
+      <script src="agency.js" defer></script>
+      <script src="assistant.js" defer></script>
+      <script src="pages.js" defer></script>
+    </head>
+  <body data-page="contact">
+      <noscript>
+        <p class="noscript-note">
+          الموقع يحتاج JavaScript ليعمل بالكامل. / This site needs JavaScript to
+          work fully.
+          <a href="https://wa.me/201147729020">WhatsApp</a>
+        </p>
+      </noscript>
+      <!-- رابط تخطّى للمحتوى (إمكانية الوصول) -->
+      <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+      <!-- ===== شريط التنقل: الروابط + زرار اللغة والثيم + قائمة الموبايل ===== -->
+      <nav class="nav" aria-label="Main">
+        <div class="wrap">
+          <a href="index.html" class="brand" data-i18n="brand">Ahmed Hassan</a>
+          <ul class="links" id="links">
+            <li><a href="index.html" data-page="index" data-i18n="navHome">Home</a></li>
+            <li><a href="work.html" data-page="work" data-i18n="nav2">Work</a></li>
+            <li><a href="services.html" data-page="services" data-i18n="nav1">Services</a></li>
+            <li><a href="about.html" data-page="about" data-i18n="nav3">About</a></li>
+            <li><a href="contact.html" data-page="contact" data-i18n="nav4">Contact</a></li>
+          </ul>
+          <div class="tools">
+            <button class="pill" id="langBtn" type="button">English</button>
+            <button class="pill" id="themeBtn" type="button">☾</button>
+            <button
+              class="pill menu"
+              id="menuBtn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="links"
+            >
+              ☰
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <main id="main">
+        <section class="sec" id="order">
+          <div class="wrap">
+            <h2 data-i18n="chatT">خلينا نجهّز رسالتك</h2>
+            <p class="lead" data-i18n="chatLead">
+              تلات خطوات قصيرة، وفي الآخر رسالة جاهزة على واتساب فيها اختياراتك.
+            </p>
+            <p class="note" id="refNote" hidden></p>
+            <div class="ag-chat" id="guidedChat"></div>
+          </div>
+        </section>
+        <section class="sec" id="pay">
+          <div class="wrap">
+            <div class="box">
+              <h2 data-i18n="payT">طرق الدفع</h2>
+              <p class="lead" data-i18n="payD">
+                بعد ما نتفق على العرض كتابةً، بتدفع 50% مقدم والباقي عند التسليم.
+              </p>
+              <ul class="trust">
+                <li data-i18n="payList">
+                  إنستاباي، فودافون كاش، أو تحويل بنكي. وباي بال وبايونير للعملاء
+                  بره مصر بعد ما نتفق.
+                </li>
+              </ul>
+              <div class="form-actions" style="justify-content: center; margin-top: 22px">
+                <a class="btn" href="services.html#pay" data-i18n="payDetails">شوف طرق الدفع والتفاصيل</a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="sec alt" id="referral">
+          <div class="wrap">
+            <h2 data-i18n="refT">Refer a friend, get rewarded</h2>
+            <p class="lead" data-i18n="refD">
+              Know someone who needs a website or a store? Share your personal
+              link. If they place an order, you get a reward after the project is
+              delivered and paid.
+            </p>
+            <ul class="tiers">
+              <li><span data-i18n="rt1">Orders $15 to $49</span><b>$5</b></li>
+              <li><span data-i18n="rt2">Orders $50 to $149</span><b>$10</b></li>
+              <li><span data-i18n="rt3">Orders $150 to $299</span><b>$15</b></li>
+              <li>
+                <span data-i18n="rt4">Orders $300 and above</span><b>$20</b>
+              </li>
+            </ul>
+            <ul class="trust">
+              <li data-i18n="rf1">
+                Your friend gets 10% off their first order.
+              </li>
+              <li data-i18n="rf2">
+                The reward is paid after the project is paid in full, delivered,
+                and 7 days pass with no dispute or refund. One reward per new
+                client.
+              </li>
+              <li data-i18n="rf3">
+                Self-referrals and referrals within the same household do not
+                count. Rewards are paid by Vodafone Cash or InstaPay, or as a
+                discount worth 1.5 times the amount.
+              </li>
+            </ul>
+            <a
+              class="btn"
+              id="refBtn"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              data-i18n="refB"
+              >Get my referral link</a
+            >
+          </div>
+        </section>
+        <section class="sec" id="contact">
+          <div class="wrap">
+            <div class="box">
+              <h2 data-i18n="cTitle">Let's work together</h2>
+              <p class="lead" data-i18n="cText">
+                Tell me about your project and I'll get back to you.
+              </p>
+              <div class="contact-links">
+                <a
+                  id="waContact"
+                  href="https://wa.me/201147729020"
+                  target="_blank"
+                  rel="noopener"
+                  ><img
+                    src="imgs1/WhatsApp.jpeg"
+                    alt=""
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                  /><span>WhatsApp</span></a
+                >
+                <a href="mailto:ahmed.hassan.dev77@gmail.com"
+                  ><img
+                    src="imgs1/Email.jpeg"
+                    alt=""
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                  /><span data-i18n="email">Email</span></a
+                >
+                <a
+                  href="https://github.com/AhmedHassanHamed"
+                  target="_blank"
+                  rel="noopener"
+                  ><img
+                    src="imgs1/GitHub.jpeg"
+                    alt=""
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                  /><span>GitHub</span></a
+                >
+                <a
+                  href="https://khamsat.com/user/hassanhamed_cz"
+                  target="_blank"
+                  rel="noopener"
+                  ><img
+                    src="imgs1/Khmsat.jpeg"
+                    alt=""
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                  /><span data-i18n="khamsat">Khamsat</span></a
+                >
+                <a
+                  href="https://mostaql.com/u/Ahmed_Hassan_CZ"
+                  target="_blank"
+                  rel="noopener"
+                  ><img
+                    src="imgs1/Mostaql.jpeg"
+                    alt=""
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                  /><span data-i18n="mostaql">Mostaql</span></a
+                >
+                <a
+                  href="https://nafezly.com/u/ahmed_hassan_dev"
+                  target="_blank"
+                  rel="noopener"
+                  ><img
+                    src="imgs1/Nafezly.jpeg"
+                    alt=""
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                  /><span data-i18n="nafezly">Nafezly</span></a
+                >
+              </div>
+              <button
+                class="btn ghost copy"
+                id="copyBtn"
+                type="button"
+                data-i18n="copy"
+              >
+                Copy email address
+              </button>
+              <p class="status" id="status" role="status"></p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ===== الفوتر ===== -->
+      <footer>
+        <p>
+          &copy; <span id="year">2026</span>
+          <span data-i18n="foot">Ahmed Hassan. All rights reserved.</span>
+        </p>
+      </footer>
+      <!-- ===== زرار واتساب العائم (رابطه بيتظبط من pricing.js) ===== -->
+      <a
+        class="wa-float"
+        id="waFloat"
+        href="https://wa.me/201147729020"
+        target="_blank"
+        rel="noopener"
+      >
+        <img src="imgs1/WhatsApp.jpeg" alt="" width="44" height="44" />
+        <span data-i18n="waChat">Chat on WhatsApp</span>
+      </a>
+      <!-- ===== زرار الطلوع لفوق: يظهر بعد النزول شوية، وعلى الجانب المقابل لزرار واتساب ===== -->
+      <a class="to-top" id="toTop" href="#top">
+        <svg
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+        <span class="sr-only" data-i18n="toTop">Back to top</span>
+      </a>
+    </body>
+  </html>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نبذة عني | أحمد حسن</title>
+    <meta
+      name="description"
+      content="أحمد حسن، مطوّر واجهات أمامية. مواقع ومتاجر وأدوات ويب متجاوبة بالعربية والإنجليزية، بأسعار ثابتة تبدأ من 27$."
+    />
+    <meta name="theme-color" content="#0f1226" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="author" content="Ahmed Hassan" />
+    <!-- يطبّق اللغة والثيم المحفوظين قبل الرسم، ويخفي المحتوى لحظة صغيرة لحد ما النصوص تتترجم (منعاً لوميض نص إنجليزي) -->
+    <script>
+      (function (d) {
+        try {
+          var t = localStorage.getItem("theme"),
+            l = localStorage.getItem("lang") || "ar";
+          d.dataset.theme = t === "light" ? "light" : "dark";
+          d.lang = l;
+          d.dir = l === "ar" ? "rtl" : "ltr";
+        } catch (e) {}
+        d.classList.add("i18n-pending");
+        setTimeout(function () {
+          d.classList.remove("i18n-pending");
+        }, 3000);
+      })(document.documentElement);
+    </script>
+    <link
+      rel="canonical"
+      href="https://ahmedhassanhamed.github.io/AhmedHassanHamed/about.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="Ahmed Hassan" />
+    <meta property="og:title" content="نبذة عني | أحمد حسن" />
+    <meta
+      property="og:description"
+      content="مين أحمد حسن: مطوّر واجهات أمامية بيبني مواقع ومتاجر سريعة بالعربية والإنجليزية، وشغل حقيقي منشور تقدر تشوفه."
+    />
+    <meta
+      property="og:url"
+      content="https://ahmedhassanhamed.github.io/AhmedHassanHamed/about.html"
+    />
+    <meta
+      property="og:image"
+      content="https://ahmedhassanhamed.github.io/AhmedHassanHamed/imgs1/og-share.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="أحمد حسن، مطوّر واجهات أمامية" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="نبذة عني | أحمد حسن" />
+    <meta
+      name="twitter:description"
+      content="مين أحمد حسن: مطوّر واجهات أمامية بيبني مواقع ومتاجر سريعة بالعربية والإنجليزية، وشغل حقيقي منشور تقدر تشوفه."
+    />
+    <meta
+      name="twitter:image"
+      content="https://ahmedhassanhamed.github.io/AhmedHassanHamed/imgs1/og-share.jpg"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- بيانات منظّمة لمحركات البحث (الاسم والمهنة وحساباتك) -->
+    <link rel="icon" href="imgs1/Ahmed.jpeg" />
+    <!-- ترتيب الملفات مهم: style.css ثم pricing.css ثم script.js ثم pricing.js -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="pricing.css" />
+    <link rel="stylesheet" href="premium.css" />
+    <link rel="stylesheet" href="luxe.css" />
+    <link rel="stylesheet" href="assistant.css" />
+    <script src="script.js" defer></script>
+    <script src="pricing.js" defer></script>
+    <script src="assistant.js" defer></script>
+    <script src="pages.js" defer></script>
+  </head>
+<body data-page="about">
+    <noscript>
+      <p class="noscript-note">
+        الموقع يحتاج JavaScript ليعمل بالكامل. / This site needs JavaScript to
+        work fully.
+        <a href="https://wa.me/201147729020">WhatsApp</a>
+      </p>
+    </noscript>
+    <!-- رابط تخطّى للمحتوى (إمكانية الوصول) -->
+    <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+    <!-- ===== شريط التنقل: الروابط + زرار اللغة والثيم + قائمة الموبايل ===== -->
+    <nav class="nav" aria-label="Main">
+      <div class="wrap">
+        <a href="index.html" class="brand" data-i18n="brand">Ahmed Hassan</a>
+        <ul class="links" id="links">
+          <li><a href="index.html" data-page="index" data-i18n="navHome">Home</a></li>
+          <li><a href="work.html" data-page="work" data-i18n="nav2">Work</a></li>
+          <li><a href="services.html" data-page="services" data-i18n="nav1">Services</a></li>
+          <li><a href="about.html" data-page="about" data-i18n="nav3">About</a></li>
+          <li><a href="contact.html" data-page="contact" data-i18n="nav4">Contact</a></li>
+        </ul>
+        <div class="tools">
+          <button class="pill" id="langBtn" type="button">English</button>
+          <button class="pill" id="themeBtn" type="button">☾</button>
+          <button
+            class="pill menu"
+            id="menuBtn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="links"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main">
+      <section class="sec alt" id="about">
+        <div class="wrap">
+          <div class="about-top">
+            <h2 data-i18n="aTitle">About me</h2>
+            <p class="lead" data-i18n="aText">
+              I'm Ahmed Hassan, a front-end developer. I turn your idea or
+              design into a fast, good-looking website.
+            </p>
+            <a class="btn" href="contact.html#order" data-i18n="aCta">Start your project</a>
+          </div>
+          <ul class="why">
+            <li>
+              <h3 data-i18n="ab1t">Built for Arabic and English</h3>
+              <p data-i18n="ab1d">
+                Every project I build supports right-to-left and left-to-right
+                layouts properly, so text, fonts, and numbers look right in both
+                languages.
+              </p>
+            </li>
+            <li>
+              <h3 data-i18n="ab2t">Fast on every screen</h3>
+              <p data-i18n="ab2d">
+                Clean code with no heavy libraries, so pages open quickly and
+                work on phones, tablets, and desktops.
+              </p>
+            </li>
+            <li>
+              <h3 data-i18n="ab3t">Clear and on time</h3>
+              <p data-i18n="ab3d">
+                A fixed price and a delivery date agreed in writing, a reply
+                within 24 hours, and 2 free revision rounds.
+              </p>
+            </li>
+            <li>
+              <h3 data-i18n="ab4t">See it before you buy</h3>
+              <p data-i18n="ab4d">
+                Each project in my portfolio has a live demo, so you can test my
+                work yourself before we start.
+              </p>
+            </li>
+          </ul>
+          <h3 data-i18n="aTools">Tools I use</h3>
+          <ul class="tech">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript</li>
+            <li>Git &amp; GitHub</li>
+            <li>Responsive design</li>
+            <li>RTL / LTR</li>
+          </ul>
+        </div>
+      </section>
+      <section class="sec alt" id="trust">
+        <div class="wrap">
+          <h2 data-i18n="trustT">Why you can trust me</h2>
+          <ul class="why">
+            <li>
+              <h3 data-i18n="tw1t">Work you can test first</h3>
+              <p data-i18n="tw1d">
+                Every project in my portfolio has a live demo you can open
+                before we start.
+              </p>
+            </li>
+            <li>
+              <h3 data-i18n="tw2t">Real profiles you can check</h3>
+              <p data-i18n="tw2d">
+                I have public profiles on freelance platforms, so you can verify
+                who I am.
+              </p>
+            </li>
+            <li>
+              <h3 data-i18n="tw3t">A clear written agreement</h3>
+              <p data-i18n="tw3d">
+                Price, scope, and delivery date are written before I start, with
+                no hidden costs.
+              </p>
+            </li>
+            <li>
+              <h3 data-i18n="tw4t">You own the work</h3>
+              <p data-i18n="tw4d">
+                After payment, all the code and files are yours.
+              </p>
+            </li>
+          </ul>
+          <p class="also">
+            <span data-i18n="checkMe">Check my profiles:</span>
+            <a
+              href="https://khamsat.com/user/hassanhamed_cz"
+              target="_blank"
+              rel="noopener"
+              >Khamsat</a
+            >
+            <a
+              href="https://mostaql.com/u/Ahmed_Hassan_CZ"
+              target="_blank"
+              rel="noopener"
+              >Mostaql</a
+            >
+            <a
+              href="https://nafezly.com/u/ahmed_hassan_dev"
+              target="_blank"
+              rel="noopener"
+              data-i18n="nafezly"
+              >Nafezly</a
+            >
+            <a
+              href="https://github.com/AhmedHassanHamed"
+              target="_blank"
+              rel="noopener"
+              >GitHub</a
+            >
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== الفوتر ===== -->
+    <footer>
+      <p>
+        &copy; <span id="year">2026</span>
+        <span data-i18n="foot">Ahmed Hassan. All rights reserved.</span>
+      </p>
+    </footer>
+    <!-- ===== زرار واتساب العائم (رابطه بيتظبط من pricing.js) ===== -->
+    <a
+      class="wa-float"
+      id="waFloat"
+      href="https://wa.me/201147729020"
+      target="_blank"
+      rel="noopener"
+    >
+      <img src="imgs1/WhatsApp.jpeg" alt="" width="44" height="44" />
+      <span data-i18n="waChat">Chat on WhatsApp</span>
+    </a>
+    <!-- ===== زرار الطلوع لفوق: يظهر بعد النزول شوية، وعلى الجانب المقابل لزرار واتساب ===== -->
+    <a class="to-top" id="toTop" href="#top">
+      <svg
+        viewBox="0 0 24 24"
+        width="22"
+        height="22"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+      <span class="sr-only" data-i18n="toTop">Back to top</span>
+    </a>
+  </body>
+</html>

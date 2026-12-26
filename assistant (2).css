@@ -1,0 +1,452 @@
+/* =====================================================
+   assistant.css: مساعد الموقع (شات ذكي بقواعد، من غير أي API)
+   بيستخدم نفس ألوان الموقع (var(--accent) الأصفر) ومش بيغيّر الهوية
+   ===================================================== */
+
+/* زرار الفتح العائم */
+.pa-launch {
+  position: fixed;
+  inset-inline-end: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 58px;
+  padding: 0 18px 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(140deg, var(--accent), #ffd76a);
+  color: #1a1200;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 18px 40px -16px color-mix(in srgb, var(--accent) 80%, transparent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.pa-launch:hover {
+  transform: translateY(-2px);
+}
+.pa-launch:active {
+  transform: translateY(0);
+}
+.pa-launch .pa-ic {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+}
+.pa-launch .pa-ic svg {
+  width: 24px;
+  height: 24px;
+}
+.pa-launch .pa-dot {
+  position: absolute;
+  top: -3px;
+  inset-inline-end: -3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ok);
+  border: 2px solid var(--bg);
+}
+.pa-launch .pa-lbl {
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .pa-launch {
+    padding: 0 16px;
+    height: 54px;
+  }
+  .pa-launch .pa-lbl {
+    font-size: 0.9rem;
+  }
+}
+
+/* اللوحة */
+.pa-panel {
+  position: fixed;
+  inset-inline-end: 18px;
+  bottom: calc(86px + env(safe-area-inset-bottom));
+  z-index: 81;
+  display: flex;
+  flex-direction: column;
+  width: min(392px, calc(100vw - 36px));
+  height: min(620px, calc(100vh - 130px));
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.85);
+  transform-origin: bottom;
+}
+.pa-panel[hidden] {
+  display: none;
+}
+.pa-panel.pa-in {
+  animation: pa-pop 0.18s ease-out;
+}
+@keyframes pa-pop {
+  from {
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (max-width: 560px) {
+  .pa-panel {
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    border: 0;
+    bottom: 0;
+  }
+}
+
+/* الهيدر */
+.pa-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+}
+.pa-av {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex: none;
+  border: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  background: var(--bg);
+}
+.pa-av img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pa-who {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  min-width: 0;
+}
+.pa-who b {
+  color: var(--head);
+  font-size: 0.98rem;
+}
+.pa-who span {
+  font-size: 0.76rem;
+  color: var(--ok);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.pa-who span::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.pa-head .pa-x {
+  margin-inline-start: auto;
+  display: inline-flex;
+  gap: 6px;
+}
+.pa-ib {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.pa-ib:hover {
+  border-color: var(--accent);
+  color: var(--head);
+}
+
+/* الرسايل */
+.pa-msgs {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 14px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: thin;
+}
+.pa-msg {
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.pa-msg.bot {
+  align-self: flex-start;
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface));
+  border: 1px solid var(--line);
+  border-start-start-radius: 6px;
+  color: var(--text);
+}
+.pa-msg.user {
+  align-self: flex-end;
+  background: color-mix(in srgb, var(--accent) 88%, #000 0%);
+  color: #1a1200;
+  border-start-end-radius: 6px;
+  font-weight: 600;
+}
+.pa-msg b {
+  color: var(--head);
+}
+.pa-msg.user b {
+  color: inherit;
+}
+.pa-typing {
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  border-start-start-radius: 6px;
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface));
+}
+.pa-typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text);
+  opacity: 0.5;
+  animation: pa-bounce 1s infinite;
+}
+.pa-typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.pa-typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes pa-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* الاختيارات */
+.pa-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-self: stretch;
+}
+.pa-chip {
+  padding: 8px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--head);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.pa-chip:hover {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-color: var(--accent);
+}
+.pa-chip:active {
+  transform: scale(0.98);
+}
+
+/* كارت مشروع جوه الشات */
+.pa-card {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg) 35%, var(--surface));
+  color: inherit;
+  text-decoration: none;
+  align-self: stretch;
+}
+.pa-card:hover {
+  border-color: var(--accent);
+}
+.pa-card img {
+  width: 84px;
+  height: 62px;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: top center;
+  flex: none;
+  background: var(--bg);
+}
+.pa-card .pa-cb {
+  min-width: 0;
+}
+.pa-card b {
+  display: block;
+  color: var(--head);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.pa-card small {
+  color: var(--text);
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+.pa-card .pa-go {
+  margin-inline-start: auto;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+/* ملخص الطلب */
+.pa-sum {
+  align-self: stretch;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.pa-sum dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.pa-sum dt {
+  color: var(--text);
+  opacity: 0.75;
+}
+.pa-sum dd {
+  margin: 0;
+  color: var(--head);
+  overflow-wrap: anywhere;
+}
+
+/* صندوق الكتابة */
+.pa-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+}
+.pa-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--head);
+  font: inherit;
+  font-size: 0.95rem;
+}
+.pa-form input::placeholder {
+  color: var(--text);
+  opacity: 0.6;
+}
+.pa-form input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.pa-send {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #1a1200;
+  cursor: pointer;
+}
+.pa-send svg {
+  width: 20px;
+  height: 20px;
+}
+[dir="ltr"] .pa-send svg {
+  transform: scaleX(1);
+}
+[dir="rtl"] .pa-send svg {
+  transform: scaleX(-1);
+}
+.pa-note {
+  padding: 0 14px 10px;
+  font-size: 0.72rem;
+  color: var(--text);
+  opacity: 0.7;
+  text-align: center;
+}
+.pa-note a {
+  color: var(--accent);
+}
+
+/* إخفاء زرار واتساب العائم وقت ما المساعد شغّال (واتساب جوه الشات) */
+body.pa-on .wa-float {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-panel.pa-in,
+  .pa-typing i,
+  .pa-launch {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* شريط الأسعار في صفحة الأعمال (بيستخدم .facts جوه .price-strip) */
+.price-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+.price-strip li {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+.price-strip b {
+  font-size: 1.45rem;
+  color: var(--head);
+}
+.price-strip span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.86rem;
+}

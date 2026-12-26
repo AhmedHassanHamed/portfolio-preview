@@ -1,0 +1,348 @@
+/* =====================================================
+   agency.css: طبقة الوكالة (خدمات + باقات + شات موجّه)
+   بتتحمل بعد pricing.css، وبتستخدم نفس متغيرات الألوان
+   الموجودة في pricing.css، فمفيش أي لون جديد.
+   ===================================================== */
+
+/* ===== 1. كروت الخدمات ===== */
+.ag-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin: 28px 0 8px;
+}
+.ag-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--surface) 92%, transparent),
+    color-mix(in srgb, var(--surface) 58%, transparent)
+  );
+  box-shadow: 0 24px 60px -36px rgba(0, 0, 0, 0.8);
+}
+.ag-card > img {
+  width: 108px;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  order: -1;
+}
+.ag-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 66px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.ag-card h3 {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+[dir="rtl"] .ag-card h3 {
+  letter-spacing: 0;
+  font-size: 0.9rem;
+}
+.ag-prob {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--head);
+}
+.ag-sol {
+  margin: 0;
+  line-height: 1.75;
+}
+.ag-val {
+  display: grid;
+  gap: 4px;
+  margin: 2px 0;
+  padding: 12px 14px;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.ag-kick {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+[dir="rtl"] .ag-kick {
+  letter-spacing: 0;
+  font-size: 0.82rem;
+}
+.ag-meta {
+  margin: 0;
+  font-size: 0.88rem;
+  opacity: 0.82;
+}
+.ag-free {
+  margin: 20px 0 0;
+  padding: 12px 16px;
+  border: 1px dashed var(--accent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--head);
+  font-weight: 600;
+  text-align: center;
+}
+.ag-card p {
+  margin: 0;
+  line-height: 1.75;
+}
+.ag-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 2px;
+  color: var(--head);
+  font-weight: 600;
+}
+.ag-price b {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--accent);
+}
+.ag-price small {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+.ag-list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+.ag-list li {
+  position: relative;
+  padding-inline-start: 24px;
+  line-height: 1.6;
+}
+.ag-list li::before {
+  content: "✓";
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--ok);
+  font-weight: 700;
+}
+.ag-list.ag-ext li::before {
+  content: "+";
+  color: var(--accent);
+}
+.ag-pick {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* ===== 2. باقات الاشتراك ===== */
+.ag-plans {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin: 28px 0 10px;
+}
+.ag-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.ag-plan.pop {
+  border: 2px solid var(--accent);
+}
+.ag-plan h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--head);
+}
+.ag-plan h4 {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+.ag-plan p {
+  margin: 0;
+  line-height: 1.7;
+}
+.ag-plan .ag-pick {
+  margin-top: 14px;
+}
+
+/* ===== 3. الشات الموجّه (بدون API) ===== */
+.ag-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 720px;
+  margin: 26px auto 0;
+  padding: 18px 16px 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(
+    170deg,
+    color-mix(in srgb, var(--surface) 96%, transparent),
+    color-mix(in srgb, var(--bg) 92%, transparent)
+  );
+  box-shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.85);
+  min-height: 260px;
+}
+.ag-msg {
+  max-width: 88%;
+  padding: 11px 15px;
+  border-radius: 16px;
+  line-height: 1.65;
+  font-size: 0.97rem;
+  overflow-wrap: anywhere;
+}
+.ag-msg.bot {
+  align-self: flex-start;
+  border: 1px solid var(--line);
+  border-start-start-radius: 5px;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  color: var(--head);
+}
+.ag-msg.user {
+  align-self: flex-end;
+  border-end-end-radius: 5px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.ag-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+.ag-opt {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.94rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+}
+.ag-opt:hover,
+.ag-opt:focus-visible {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.ag-opt[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  color: var(--head);
+}
+.ag-field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+.ag-field input {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--head);
+  font: inherit;
+}
+.ag-field input:focus-visible {
+  border-color: var(--accent);
+}
+.ag-field .btn {
+  flex: 0 0 auto;
+}
+.ag-err {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #ff9b9b;
+}
+[data-theme="light"] .ag-err {
+  color: #b42318;
+}
+.ag-final {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+.ag-reset {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.ag-reset:hover {
+  border-color: var(--accent);
+}
+
+/* ===== 4. الشاشات الأكبر ===== */
+@media (min-width: 640px) {
+  .ag-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ag-plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ag-chat {
+    padding: 24px 22px 26px;
+  }
+}
+@media (min-width: 1000px) {
+  .ag-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .ag-plan {
+    padding: 30px 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ag-opt {
+    transition: none;
+  }
+}
+
+/* شارة «الأكثر اختياراً» جوه كارت الباقة: متتمدّدش على عرض الكارت */
+.ag-plan > .tag {
+  align-self: flex-start;
+  margin: 0 0 4px;
+  padding: 3px 12px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-color: var(--accent);
+}
+
+/* زرار الواتساب العايم: مش محتاجينه في صفحة الخدمات (فيها الشات) وبيغطي الكروت */
+body[data-page="services"] #waFloat{display:none}

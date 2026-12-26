@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>أحمد حسن | مطوّر واجهات أمامية</title>
+    <meta
+      name="description"
+      content="أحمد حسن. صفحات لاندنج، متاجر طلبات واتساب، وأنظمة إدارة للحضانات والعيادات والمحلات. أسعار تبدأ من 2,500 ج، وباقات شهرية، وتواصل مباشر على واتساب."
+    />
+    <meta name="theme-color" content="#0f1226" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="author" content="Ahmed Hassan" />
+    <!-- يطبّق اللغة والثيم المحفوظين قبل الرسم، ويخفي المحتوى لحظة صغيرة لحد ما النصوص تتترجم (منعاً لوميض نص إنجليزي) -->
+    <script>
+      (function (d) {
+        try {
+          var t = localStorage.getItem("theme"),
+            l = localStorage.getItem("lang") || "ar";
+          d.dataset.theme = t === "light" ? "light" : "dark";
+          d.lang = l;
+          d.dir = l === "ar" ? "rtl" : "ltr";
+        } catch (e) {}
+        d.classList.add("i18n-pending");
+        setTimeout(function () {
+          d.classList.remove("i18n-pending");
+        }, 3000);
+      })(document.documentElement);
+    </script>
+    <link
+      rel="canonical"
+      href="https://ahmedhassanhamed.github.io/AhmedHassanHamed/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="Ahmed Hassan" />
+    <meta property="og:title" content="أحمد حسن | مطوّر واجهات أمامية" />
+    <meta
+      property="og:description"
+      content="صفحات لاندنج ومتاجر وأنظمة إدارة، بالعربية والإنجليزية. شوف الأعمال بنسخ تجريبية، والباقات، وطرق الدفع."
+    />
+    <meta
+      property="og:url"
+      content="https://ahmedhassanhamed.github.io/AhmedHassanHamed/"
+    />
+    <meta
+      property="og:image"
+      content="https://ahmedhassanhamed.github.io/AhmedHassanHamed/imgs1/og-share.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="أحمد حسن، مطوّر واجهات أمامية" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="أحمد حسن | مطوّر واجهات أمامية" />
+    <meta
+      name="twitter:description"
+      content="صفحات لاندنج ومتاجر وأنظمة إدارة، بالعربية والإنجليزية. شوف الأعمال بنسخ تجريبية، والباقات، وطرق الدفع."
+    />
+    <meta
+      name="twitter:image"
+      content="https://ahmedhassanhamed.github.io/AhmedHassanHamed/imgs1/og-share.jpg"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- بيانات منظّمة لمحركات البحث (الاسم والمهنة وحساباتك) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ahmed Hassan",
+        "jobTitle": "Front-End Developer",
+        "knowsAbout": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Responsive web design",
+          "RTL / Arabic web interfaces"
+        ],
+        "image": "https://ahmedhassanhamed.github.io/AhmedHassanHamed/imgs1/Ahmed.jpeg",
+        "url": "https://ahmedhassanhamed.github.io/AhmedHassanHamed/",
+        "sameAs": [
+          "https://github.com/AhmedHassanHamed",
+          "https://khamsat.com/user/hassanhamed_cz",
+          "https://mostaql.com/u/Ahmed_Hassan_CZ",
+          "https://nafezly.com/u/ahmed_hassan_dev"
+        ]
+      }
+    </script>
+    <link rel="icon" href="imgs1/Ahmed.jpeg" />
+    <!-- ترتيب الملفات مهم: style.css ثم pricing.css ثم script.js ثم pricing.js -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="pricing.css" />
+    <link rel="stylesheet" href="premium.css" />
+    <link rel="stylesheet" href="luxe.css" />
+    <link rel="stylesheet" href="shabaka.css?v=3" />
+    <link rel="stylesheet" href="assistant.css" />
+    <script src="script.js" defer></script>
+    <script src="pricing.js" defer></script>
+    <script src="assistant.js" defer></script>
+    <script src="pages.js" defer></script>
+  </head>
+<body data-page="index">
+    <noscript>
+      <p class="noscript-note">
+        الموقع يحتاج JavaScript ليعمل بالكامل. / This site needs JavaScript to
+        work fully.
+        <a href="https://wa.me/201147729020">WhatsApp</a>
+      </p>
+    </noscript>
+    <!-- رابط تخطّى للمحتوى (إمكانية الوصول) -->
+    <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+    <!-- ===== شريط التنقل: الروابط + زرار اللغة والثيم + قائمة الموبايل ===== -->
+    <nav class="nav" aria-label="Main">
+      <div class="wrap">
+        <a href="index.html" class="brand" data-i18n="brand">Ahmed Hassan</a>
+        <ul class="links" id="links">
+          <li><a href="index.html" data-page="index" data-i18n="navHome">Home</a></li>
+          <li><a href="work.html" data-page="work" data-i18n="nav2">Work</a></li>
+          <li><a href="services.html" data-page="services" data-i18n="nav1">Services</a></li>
+          <li><a href="about.html" data-page="about" data-i18n="nav3">About</a></li>
+          <li><a href="contact.html" data-page="contact" data-i18n="nav4">Contact</a></li>
+        </ul>
+        <div class="tools">
+          <button class="pill" id="langBtn" type="button">English</button>
+          <button class="pill" id="themeBtn" type="button">☾</button>
+          <button
+            class="pill menu"
+            id="menuBtn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="links"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main">
+      <!-- ===== القسم الأول (Hero): الترحيب والعنوان وصورتك ===== -->
+      <header class="hero" id="top">
+        <div class="wrap">
+          <div>
+            <p class="hi" data-i18n="hi">
+              Welcome! I'm Ahmed, a front-end developer.
+            </p>
+            <p class="badge" data-i18n="badge">Available for freelance work</p>
+            <h1 data-i18n="h1">
+              I build fast websites that work in Arabic and English.
+            </h1>
+            <p class="sub" data-i18n="sub">
+              Front-end developer. Landing pages, stores, and web tools made
+              with HTML, CSS, and JavaScript.
+            </p>
+            <div class="cta">
+              <a class="btn" href="contact.html#order" data-i18n="cta1">Get a quote</a>
+              <a class="btn ghost" href="work.html" data-i18n="cta3">See my work</a>
+            </div>
+            <ul class="facts">
+              <li>
+                <b id="nProjects">9</b><span data-i18n="f1">Complete projects</span>
+              </li>
+              <li>
+                <b data-i18n="f2v">24h</b><span data-i18n="f2">Reply time</span>
+              </li>
+              <li><b>2</b><span data-i18n="f4">Free revision rounds</span></li>
+            </ul>
+          </div>
+          <div class="portrait">
+            <div class="ph">
+              <img
+                src="imgs1/ahmed-pyramid.webp"
+                alt="Ahmed Hassan"
+                width="340"
+                height="425"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+            <span class="chip c1" aria-hidden="true">HTML</span>
+            <span class="chip c2" aria-hidden="true">CSS</span>
+            <span class="chip c3" aria-hidden="true">JS</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== رسالة الترحيب الثانية ===== -->
+
+      <section class="sec pitch" id="pitch">
+        <div class="wrap">
+          <h2 data-i18n="ptTitle">
+            Your business is good. Your website should show it.
+          </h2>
+          <p class="lead" data-i18n="ptLead">
+            Many owners sell well but struggle to show their products online. I
+            design your website or store around your brand, your customers, and
+            the way you sell, so it feels like yours and not like a template.
+          </p>
+          <ul class="trust">
+            <li data-i18n="pt1">
+              Built around you: your colors, your products, your voice.
+            </li>
+            <li data-i18n="pt2">
+              No two clients get the same store. Each one is designed from
+              scratch.
+            </li>
+            <li data-i18n="pt3">
+              Easy for your customers: browse, choose, and order on WhatsApp in
+              a few taps.
+            </li>
+          </ul>
+          <a class="btn" href="contact.html#order" data-i18n="ptCta"
+            >Tell me about your business</a
+          >
+        </div>
+      </section>
+      <!-- ===== أعمال مختارة: أول 3 مشاريع، الترتيب من script.js ===== -->
+      <section class="sec" id="selected">
+        <div class="wrap">
+          <h2 data-i18n="hWorkT">أعمال مختارة</h2>
+          <p class="lead" data-i18n="hWorkLead">
+            منصة، ومنصة تخطيط مذاكرة، ونظام إدارة حضانة، ومتاجر شغّالة. افتح أي
+            واحدة وجرّبها بنفسك.
+          </p>
+          <div class="wgrid" id="topWork"></div>
+          <div class="xcta">
+            <a class="btn ghost" href="work.html" data-i18n="hWorkAll"
+              >شوف كل الأعمال</a
+            >
+          </div>
+        </div>
+      </section>
+      <!-- ===== قسم مشروع شبكة (دراسة حالة) ===== -->
+      <section class="sec shabaka" id="shabaka">
+        <div class="wrap">
+          <div class="shhead">
+            <p class="shkicker" data-i18n="shKicker">مشروع من بنات أفكاري</p>
+            <h2 data-i18n="shTitle">شبكة: منصة كاملة لتنفيذ مشاريع البرمجة</h2>
+            <p class="lead" data-i18n="shLead">
+              مش صفحة تعريفية. منصة شغّالة فيها طلب المشروع، وعرض السعر، ولوحة
+              تحكم للعميل والمنفذ، ودفع إلكتروني، وسياسة استرداد مكتوبة. بنيتها
+              من الصفر، وبتشتغل عربي وإنجليزي.
+            </p>
+          </div>
+          <div class="shhero">
+            <a
+              class="shshot"
+              href="https://ahmedhassanhamed.github.io/shabaka/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Shabaka"
+            >
+              <span class="shbar" dir="ltr"
+                ><i></i><i></i><i></i
+                ><em>ahmedhassanhamed.github.io/shabaka</em></span
+              >
+              <img
+                src="1-shabaka-home.jpg"
+                width="1280"
+                height="600"
+                alt="Shabaka platform home page"
+                loading="lazy"
+              />
+            </a>
+            <div class="shside">
+              <ul class="shstats">
+                <li>
+                  <b dir="ltr">4</b
+                  ><span data-i18n="shS1">خطوات لطلب المشروع</span>
+                </li>
+                <li>
+                  <b dir="ltr">10%</b
+                  ><span data-i18n="shS2">عمولة على المنفذ بس</span>
+                </li>
+                <li>
+                  <b dir="ltr">3</b
+                  ><span data-i18n="shS3">لوحات: عميل ومنفذ وإدارة</span>
+                </li>
+                <li>
+                  <b dir="ltr">AR / EN</b
+                  ><span data-i18n="shS4">واجهة كاملة بلغتين</span>
+                </li>
+              </ul>
+              <a
+                class="btn"
+                href="https://ahmedhassanhamed.github.io/shabaka/"
+                target="_blank"
+                rel="noopener"
+                data-i18n="shCta"
+                >شوف المنصة لايف</a
+              >
+            </div>
+          </div>
+          <ul class="shfeat">
+            <li>
+              <span class="shnum">01</span>
+              <h3 data-i18n="shF1T">دفع منظم من الطرفين</h3>
+              <p data-i18n="shF1D">
+                العميل بيدفع قبل بدء التنفيذ، والمبلغ بيفضل محفوظ لحد ما يقبل
+                التسليم، وبعدها بيتحوّل للمنفذ ناقص عمولة ١٠٪ على المنفذ بس.
+              </p>
+            </li>
+            <li>
+              <span class="shnum">02</span>
+              <h3 data-i18n="shF2T">لوحات تحكم كاملة</h3>
+              <p data-i18n="shF2D">
+                لوحة للعميل يتابع فيها طلباته، ولوحة للمنفذ فيها ملفه وأعماله،
+                ولوحة إدارة للفريق.
+              </p>
+            </li>
+            <li>
+              <span class="shnum">03</span>
+              <h3 data-i18n="shF3T">طلب وعرض بنفس الشكل</h3>
+              <p data-i18n="shF3D">
+                العميل بيوصف المشروع وميزانيته وميعاده في خطوات واضحة، والمنفذ
+                بيقدّم عرضه بنفس الترتيب، فمفيش تفاصيل بتضيع في الشات.
+              </p>
+            </li>
+            <li>
+              <span class="shnum">04</span>
+              <h3 data-i18n="shF4T">عربي وإنجليزي من الأساس</h3>
+              <p data-i18n="shF4D">
+                الواجهة كلها بتتبدّل بين العربي والإنجليزي بضغطة، ومبنية RTL من
+                الأول مش ترجمة ملزوقة على تصميم إنجليزي.
+              </p>
+            </li>
+          </ul>
+          <div class="shtech">
+            <span class="shtechlabel" data-i18n="shTechLabel">اتبنت بـ</span>
+            <ul class="tech">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>RTL</li>
+              <li>PWA</li>
+              <li>Supabase</li>
+              <li>GitHub Pages</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="sec explore" id="explore">
+        <div class="wrap">
+          <h2 data-i18n="expT">Explore</h2>
+          <div class="xgrid">
+            <a class="xcard" href="work.html"><span class="xn">01</span><h3 data-i18n="nav2">Work</h3><p data-i18n="xWork">Real projects with live demos you can open and try.</p><span class="xgo" data-i18n="xMore">View</span></a>
+            <a class="xcard" href="services.html#plans"><span class="xn">02</span><h3 data-i18n="plansT">باقات الاشتراك الشهري</h3><p data-i18n="xPlans">باقات شهرية بتخلي موقعك شغال ومحدّث بعد التسليم.</p><span class="xgo" data-i18n="xMore">View</span></a>
+            <a class="xcard" href="services.html"><span class="xn">03</span><h3 data-i18n="nav1">Services</h3><p data-i18n="xSvc">Fixed prices, clear packages, and how an order works.</p><span class="xgo" data-i18n="xMore">View</span></a>
+            <a class="xcard" href="about.html"><span class="xn">04</span><h3 data-i18n="nav3">About</h3><p data-i18n="xAbout">Who I am, how I work, and why you can trust me.</p><span class="xgo" data-i18n="xMore">View</span></a>
+          </div>
+          <div class="xcta"><a class="btn" href="contact.html#order" data-i18n="cta1">Get a quote</a></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== الفوتر ===== -->
+    <footer>
+      <p>
+        &copy; <span id="year">2026</span>
+        <span data-i18n="foot">Ahmed Hassan. All rights reserved.</span>
+      </p>
+    </footer>
+    <!-- ===== زرار واتساب العائم (رابطه بيتظبط من pricing.js) ===== -->
+    <a
+      class="wa-float"
+      id="waFloat"
+      href="https://wa.me/201147729020"
+      target="_blank"
+      rel="noopener"
+    >
+      <img src="imgs1/WhatsApp.jpeg" alt="" width="44" height="44" />
+      <span data-i18n="waChat">Chat on WhatsApp</span>
+    </a>
+    <!-- ===== زرار الطلوع لفوق: يظهر بعد النزول شوية، وعلى الجانب المقابل لزرار واتساب ===== -->
+    <a class="to-top" id="toTop" href="#top">
+      <svg
+        viewBox="0 0 24 24"
+        width="22"
+        height="22"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+      <span class="sr-only" data-i18n="toTop">Back to top</span>
+    </a>
+  </body>
+</html>
