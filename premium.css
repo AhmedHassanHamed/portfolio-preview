@@ -15,17 +15,6 @@ body{background:radial-gradient(900px 500px at 85% -5%,color-mix(in srgb,var(--a
 .frame,.pkg,.why li,.box{box-shadow:0 20px 50px -30px rgba(0,0,0,.7);transition:transform .3s,border-color .3s}
 @media(hover:hover){.frame:hover,.pkg:hover,.why li:hover{transform:translateY(-4px);border-color:var(--accent)}}
 .sec.alt{background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 55%,transparent),transparent)}
-/* YouTube section */
-.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-bottom:36px}
-.vcard{display:flex;flex-direction:column;gap:14px;padding:12px 12px 18px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--surface) 80%,transparent);text-decoration:none;box-shadow:0 20px 50px -30px rgba(0,0,0,.7);transition:transform .3s,border-color .3s}
-@media(hover:hover){.vcard:hover{transform:translateY(-6px);border-color:var(--accent)}.vcard:hover .play{transform:translate(-50%,-50%) scale(1.12)}}
-.vthumb{position:relative;display:block;overflow:hidden;border-radius:12px;aspect-ratio:16/9;background:#000}
-.vthumb img{width:100%;height:100%;object-fit:cover}
-.play{position:absolute;top:50%;left:50%;width:58px;height:58px;border-radius:50%;background:rgba(255,0,0,.92);transform:translate(-50%,-50%);transition:transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-.play::after{content:"";position:absolute;top:50%;left:54%;transform:translate(-50%,-50%);border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
-.vthumb em{position:absolute;top:10px;inset-inline-start:10px;padding:2px 10px;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font-style:normal;font-size:.75rem;font-weight:600;backdrop-filter:blur(6px)}
-.vcard.short .vthumb em{background:#e11d48}
-.vtitle{padding:0 6px;color:var(--head);font-weight:700;line-height:1.55;font-size:1rem}
 
 /* Project problem / solution */
 .ps{margin:14px 0 0;display:grid;gap:4px}

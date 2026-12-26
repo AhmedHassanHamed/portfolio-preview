@@ -75,8 +75,12 @@
       <link rel="stylesheet" href="pricing.css" />
       <link rel="stylesheet" href="premium.css" />
       <link rel="stylesheet" href="luxe.css" />
+      <link rel="stylesheet" href="agency.css" />
+      <link rel="stylesheet" href="assistant.css" />
       <script src="script.js" defer></script>
       <script src="pricing.js" defer></script>
+      <script src="agency.js" defer></script>
+      <script src="assistant.js" defer></script>
       <script src="pages.js" defer></script>
     </head>
   <body data-page="contact">
@@ -97,7 +101,6 @@
           <ul class="links" id="links">
             <li><a href="index.html" data-page="index" data-i18n="navHome">Home</a></li>
             <li><a href="work.html" data-page="work" data-i18n="nav2">Work</a></li>
-            <li><a href="youtube.html" data-page="youtube" data-i18n="navYt">YouTube</a></li>
             <li><a href="services.html" data-page="services" data-i18n="nav1">Services</a></li>
             <li><a href="about.html" data-page="about" data-i18n="nav3">About</a></li>
             <li><a href="contact.html" data-page="contact" data-i18n="nav4">Contact</a></li>
@@ -121,102 +124,30 @@
       <main id="main">
         <section class="sec" id="order">
           <div class="wrap">
-            <div class="box form-box">
-              <h2 data-i18n="oTitle">Tell me about your project</h2>
-              <p class="lead" data-i18n="oLead">
-                Send the details and I'll reply on WhatsApp with a fixed quote.
-              </p>
-              <p class="note" id="refNote" hidden></p>
-              <form id="orderForm" class="form">
-                <label
-                  ><span data-i18n="fName">Your name</span
-                  ><input id="fName" required autocomplete="name"
-                /></label>
-                <label
-                  ><span data-i18n="fSvc">Service</span
-                  ><select id="fSvc"></select
-                ></label>
-                <label
-                  ><span data-i18n="fMsg">What do you need?</span
-                  ><textarea id="fMsg" rows="4" required></textarea>
-                </label>
-                <label>
-                  <span data-i18n="fCode">Client code (optional)</span>
-                  <input id="fCode" autocomplete="off" />
-                </label>
-                <p class="note" data-i18n="returnD">
-                  Enter your client code to get 10% off your second order, and 15%
-                  off plus a free hour of edits from your third order.
-                </p>
-                <div class="form-actions">
-                  <button class="btn" type="submit" data-i18n="fSend">
-                    Send on WhatsApp
-                  </button>
-                  <button
-                    class="btn ghost"
-                    type="button"
-                    id="mailBtn"
-                    data-i18n="fMail"
-                  >
-                    Send by email
-                  </button>
-                </div>
-              </form>
-              <p class="status" id="orderMsg" role="status"></p>
-            </div>
+            <h2 data-i18n="chatT">خلينا نجهّز رسالتك</h2>
+            <p class="lead" data-i18n="chatLead">
+              تلات خطوات قصيرة، وفي الآخر رسالة جاهزة على واتساب فيها اختياراتك.
+            </p>
+            <p class="note" id="refNote" hidden></p>
+            <div class="ag-chat" id="guidedChat"></div>
           </div>
         </section>
         <section class="sec" id="pay">
           <div class="wrap">
             <div class="box">
-            <h2 data-i18n="payT">Payment and direct transfer</h2>
-            <p class="lead" data-i18n="payD">
-              After we agree on the quote, send the 50% deposit with one of the
-              methods below.
-            </p>
-            <div class="pay-grid">
-              <article class="pay-card">
-                <h3>PayPal</h3>
-                <p class="pay-for" data-i18n="payPPd">Pay in US dollars</p>
-                <button
-                  class="btn ghost"
-                  type="button"
-                  data-copy="hassanhamedeldomoky@gmail.com"
-                  data-i18n="payCopyPP"
-                >
-                  Copy PayPal email
-                </button>
-              </article>
-              <article class="pay-card">
-                <h3>InstaPay</h3>
-                <p class="pay-for" data-i18n="payIPd">
-                  Transfers inside Egypt, in EGP
-                </p>
-                <button
-                  class="btn ghost"
-                  type="button"
-                  data-copy="01066612036"
-                  data-i18n="payCopyIP"
-                >
-                  Copy InstaPay number
-                </button>
-              </article>
-            </div>
-            <p class="note" data-i18n="payWarn">
-              Check the email or number before you send, and do not pay before
-              we agree on the quote in writing.
-            </p>
-            <a
-              class="btn"
-              id="payWa"
-              href="https://wa.me/201147729020"
-              target="_blank"
-              rel="noopener"
-              data-i18n="payWaBtn"
-              >Send the transfer receipt on WhatsApp</a
-            >
-            <p class="status" id="payStatus" role="status"></p>
-            </div>
+              <h2 data-i18n="payT">طرق الدفع</h2>
+              <p class="lead" data-i18n="payD">
+                بعد ما نتفق على العرض كتابةً، بتدفع 50% مقدم والباقي عند التسليم.
+              </p>
+              <ul class="trust">
+                <li data-i18n="payList">
+                  إنستاباي، فودافون كاش، أو تحويل بنكي. وباي بال وبايونير للعملاء
+                  بره مصر بعد ما نتفق.
+                </li>
+              </ul>
+              <div class="form-actions" style="justify-content: center; margin-top: 22px">
+                <a class="btn" href="services.html#pay" data-i18n="payDetails">شوف طرق الدفع والتفاصيل</a>
+              </div>
             </div>
           </div>
         </section>

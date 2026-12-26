@@ -197,7 +197,7 @@
   ];
   /* ===== 4. النصوص الإنجليزية الإضافية (تُضاف إلى T.en في script.js) ===== */
   Object.assign(T.en, {
-    nav1: "Services & prices",
+    nav1: "Services & plans",
     cta1: "Get a quote",
     cta3: "See my work",
     f2: "Reply time",
@@ -242,8 +242,8 @@
     other: "Something else",
     wa: (n, s, m) => `Hi Ahmed, I'm ${n}. I'm interested in: ${s}.\n${m}`,
 
-    hi: "Welcome! I'm Ahmed, a front-end developer.",
-    sub: "I design and build websites, online stores, and landing pages that load fast and look right on every screen, in Arabic and English, for a fixed price and a clear delivery date.",
+    hi: "Hi, I'm Ahmed. I build websites and systems for small businesses.",
+    sub: "Landing pages, WhatsApp-order stores, and management systems for nurseries, clinics, and shops. Arabic and English, mobile first, and a clear price before we start.",
     p1: "1. Tell me about your project. I reply within 24 hours.",
     p2: "2. You get a fixed quote with the price and delivery date.",
     p3: "3. You pay 50% to start, and the rest on delivery.",
@@ -291,14 +291,14 @@
       "I can publish your site on free hosting and send you the link. A paid domain name is bought on your own account, and I can help you connect it.",
     payNote:
       "Payment methods: PayPal, InstaPay, or Vodafone Cash (I send you the number when we agree), or through the payment system of Khamsat or Nafezly. PayPal and InstaPay details are in the payment section at the bottom of this page.",
-    payT: "Payment and direct transfer",
-    payD: "After we agree on the quote, send the 50% deposit with either method below. I start work once the deposit arrives and you send me the receipt.",
+    payT: "Payment methods",
+    payD: "After we agree on the quote in writing, you pay 50% up front and the rest on delivery.",
     payPPd: "Pay in US dollars",
     payIPd: "Transfers inside Egypt, in EGP",
     payCopyPP: "Copy PayPal email",
     payCopyIP: "Copy InstaPay number",
     payWarn:
-      "Check the email or number before you send, and do not pay before we agree on the quote in writing.",
+      "Check the number or the account details before you transfer, and do not pay before we agree the quote in writing.",
     payWaBtn: "Send the transfer receipt on WhatsApp",
     payWaMsg:
       "Hi Ahmed, I sent the deposit for my project. Here is the transfer receipt:",
@@ -346,7 +346,7 @@
   });
   /* ===== 5. النصوص العربية الإضافية (تُضاف إلى T.ar) ===== */
   Object.assign(T.ar, {
-    nav1: "الخدمات والأسعار",
+    nav1: "الخدمات والباقات",
     cta1: "اطلب عرض سعر",
     cta3: "شاهد أعمالي",
     f2: "زمن الرد",
@@ -391,8 +391,8 @@
     other: "شيء آخر",
     wa: (n, s, m) => `مرحباً أحمد، أنا ${n}. مهتم بـ: ${s}.\n${m}`,
 
-    hi: "أهلاً بك! أنا أحمد، مطوّر واجهات أمامية.",
-    sub: "أصمّم وأبني مواقع ومتاجر إلكترونية وصفحات هبوط تفتح بسرعة وتظهر بشكل سليم على كل الشاشات، بالعربية والإنجليزية، بسعر ثابت وموعد تسليم واضح.",
+    hi: "أهلاً، أنا أحمد. ببني مواقع وأنظمة لأصحاب الأعمال الصغيرة.",
+    sub: "صفحات لاندنج، متاجر طلبات واتساب، وأنظمة إدارة للحضانات والعيادات والمحلات. عربي وإنجليزي، والموبايل الأول، وسعر واضح قبل ما نبدأ.",
     p1: "1. تحكي لي عن مشروعك، وأرد عليك خلال 24 ساعة.",
     p2: "2. تستلم عرضاً ثابتاً بالسعر وموعد التسليم.",
     p3: "3. تدفع 50% للبدء، والباقي عند التسليم.",
@@ -439,14 +439,14 @@
       "أستطيع نشر موقعك على استضافة مجانية وأرسل لك الرابط. أما اسم النطاق المدفوع فتشتريه على حسابك، ويمكنني مساعدتك في ربطه.",
     payNote:
       "طرق الدفع: PayPal أو إنستا باي أو فودافون كاش (أرسل لك الرقم عند الاتفاق)، أو عبر نظام الدفع في خمسات أو نفذلي. وبيانات PayPal وإنستا باي موجودة في قسم الدفع أسفل الصفحة.",
-    payT: "الدفع والتحويل المباشر",
-    payD: "بعد أن نتفق على العرض، حوّل العربون (50%) بإحدى الطريقتين التاليتين. أبدأ العمل عند وصول العربون وإرسالك إيصال التحويل.",
+    payT: "طرق الدفع",
+    payD: "بعد ما نتفق على العرض كتابةً، بتدفع 50% مقدم والباقي عند التسليم.",
     payPPd: "للدفع بالدولار الأمريكي",
     payIPd: "للتحويل داخل مصر بالجنيه",
     payCopyPP: "نسخ بريد PayPal",
     payCopyIP: "نسخ رقم إنستا باي",
     payWarn:
-      "تأكد من البريد أو الرقم قبل التحويل، ولا تدفع أي مبلغ قبل أن نتفق على العرض كتابةً.",
+      "اتأكد من الرقم أو بيانات الحساب قبل التحويل، ومتبعتش أي فلوس قبل ما نتفق كتابةً على السعر والتسليم.",
     payWaBtn: "أرسل إيصال التحويل على واتساب",
     payWaMsg: "مرحباً أحمد، حوّلت عربون مشروعي. هذا إيصال التحويل:",
     payCopied: "تم النسخ.",
@@ -723,11 +723,6 @@
         en: "One of the best store designers on the site.",
       },
       service: "متجر إلكتروني",
-      // الشغل اللي سلّمته للعميل (اختياري): url + الاسم بالعربي والإنجليزي
-      work: {
-        url: "https://logitex.sa/",
-        name: { ar: "متجر لوجيتكس الإلكتروني", en: "Logitex online store" },
-      },
       avatar: "imgs1/reviews/فيصل.jpg",
       link: "https://mostaql.com/u/Ahmed_Hassan_CZ/reviews/10236041",
     },

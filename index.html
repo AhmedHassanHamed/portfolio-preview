@@ -6,7 +6,7 @@
     <title>أحمد حسن | مطوّر واجهات أمامية</title>
     <meta
       name="description"
-      content="أحمد حسن، مطوّر واجهات أمامية. مواقع ومتاجر وأدوات ويب متجاوبة بالعربية والإنجليزية، بأسعار ثابتة تبدأ من 27$."
+      content="أحمد حسن. صفحات لاندنج، متاجر طلبات واتساب، وأنظمة إدارة للحضانات والعيادات والمحلات. أسعار تبدأ من 2,500 ج، وباقات شهرية، وتواصل مباشر على واتساب."
     />
     <meta name="theme-color" content="#0f1226" />
     <meta name="color-scheme" content="dark light" />
@@ -38,7 +38,7 @@
     <meta property="og:title" content="أحمد حسن | مطوّر واجهات أمامية" />
     <meta
       property="og:description"
-      content="مواقع ومتاجر ومشاريع ويب سريعة ومتجاوبة بالعربية والإنجليزية. شوف أعمالي بنسخ تجريبية، وأسعار ثابتة تبدأ من 27$."
+      content="صفحات لاندنج ومتاجر وأنظمة إدارة، بالعربية والإنجليزية. شوف الأعمال بنسخ تجريبية، والباقات، وطرق الدفع."
     />
     <meta
       property="og:url"
@@ -56,7 +56,7 @@
     <meta name="twitter:title" content="أحمد حسن | مطوّر واجهات أمامية" />
     <meta
       name="twitter:description"
-      content="مواقع ومتاجر ومشاريع ويب سريعة ومتجاوبة بالعربية والإنجليزية. شوف أعمالي بنسخ تجريبية، وأسعار ثابتة تبدأ من 27$."
+      content="صفحات لاندنج ومتاجر وأنظمة إدارة، بالعربية والإنجليزية. شوف الأعمال بنسخ تجريبية، والباقات، وطرق الدفع."
     />
     <meta
       name="twitter:image"
@@ -99,8 +99,10 @@
     <link rel="stylesheet" href="premium.css" />
     <link rel="stylesheet" href="luxe.css" />
     <link rel="stylesheet" href="shabaka.css?v=3" />
+    <link rel="stylesheet" href="assistant.css" />
     <script src="script.js" defer></script>
     <script src="pricing.js" defer></script>
+    <script src="assistant.js" defer></script>
     <script src="pages.js" defer></script>
   </head>
 <body data-page="index">
@@ -121,7 +123,6 @@
         <ul class="links" id="links">
           <li><a href="index.html" data-page="index" data-i18n="navHome">Home</a></li>
           <li><a href="work.html" data-page="work" data-i18n="nav2">Work</a></li>
-          <li><a href="youtube.html" data-page="youtube" data-i18n="navYt">YouTube</a></li>
           <li><a href="services.html" data-page="services" data-i18n="nav1">Services</a></li>
           <li><a href="about.html" data-page="about" data-i18n="nav3">About</a></li>
           <li><a href="contact.html" data-page="contact" data-i18n="nav4">Contact</a></li>
@@ -164,7 +165,7 @@
             </div>
             <ul class="facts">
               <li>
-                <b id="nProjects">4</b><span data-i18n="f1">Live projects</span>
+                <b id="nProjects">9</b><span data-i18n="f1">Complete projects</span>
               </li>
               <li>
                 <b data-i18n="f2v">24h</b><span data-i18n="f2">Reply time</span>
@@ -218,6 +219,22 @@
           <a class="btn" href="contact.html#order" data-i18n="ptCta"
             >Tell me about your business</a
           >
+        </div>
+      </section>
+      <!-- ===== أعمال مختارة: أول 3 مشاريع، الترتيب من script.js ===== -->
+      <section class="sec" id="selected">
+        <div class="wrap">
+          <h2 data-i18n="hWorkT">أعمال مختارة</h2>
+          <p class="lead" data-i18n="hWorkLead">
+            منصة، ومنصة تخطيط مذاكرة، ونظام إدارة حضانة، ومتاجر شغّالة. افتح أي
+            واحدة وجرّبها بنفسك.
+          </p>
+          <div class="wgrid" id="topWork"></div>
+          <div class="xcta">
+            <a class="btn ghost" href="work.html" data-i18n="hWorkAll"
+              >شوف كل الأعمال</a
+            >
+          </div>
         </div>
       </section>
       <!-- ===== قسم مشروع شبكة (دراسة حالة) ===== -->
@@ -334,7 +351,7 @@
           <h2 data-i18n="expT">Explore</h2>
           <div class="xgrid">
             <a class="xcard" href="work.html"><span class="xn">01</span><h3 data-i18n="nav2">Work</h3><p data-i18n="xWork">Real projects with live demos you can open and try.</p><span class="xgo" data-i18n="xMore">View</span></a>
-            <a class="xcard" href="youtube.html"><span class="xn">02</span><h3 data-i18n="navYt">YouTube</h3><p data-i18n="xYt">Free Arabic courses that teach web development from scratch.</p><span class="xgo" data-i18n="xMore">View</span></a>
+            <a class="xcard" href="services.html#plans"><span class="xn">02</span><h3 data-i18n="plansT">باقات الاشتراك الشهري</h3><p data-i18n="xPlans">باقات شهرية بتخلي موقعك شغال ومحدّث بعد التسليم.</p><span class="xgo" data-i18n="xMore">View</span></a>
             <a class="xcard" href="services.html"><span class="xn">03</span><h3 data-i18n="nav1">Services</h3><p data-i18n="xSvc">Fixed prices, clear packages, and how an order works.</p><span class="xgo" data-i18n="xMore">View</span></a>
             <a class="xcard" href="about.html"><span class="xn">04</span><h3 data-i18n="nav3">About</h3><p data-i18n="xAbout">Who I am, how I work, and why you can trust me.</p><span class="xgo" data-i18n="xMore">View</span></a>
           </div>
