@@ -283,6 +283,30 @@
       copyBtn: "انسخ الطلب",
       restartMsg: "تمام، نبدأ من الأول. عايز نبني إيه؟",
       help: "تحب نبدأ؟ اختار من اللي تحت.",
+      ackType: (label) => `فهمت إنك عايز ${label} — يلا نكمّل.`,
+      ackWeak: "فهمت إنك محتاج موقع. أغلب اللي بيقولوا كده بيقصدوا صفحة واحدة (لاندنج) بتركّز على حاجة واحدة، فماشي على كده — ولو تقصد متجر أو نظام أو موقع شخصي، قولي وأنا أغير.",
+      ackOther: "فهمت إنك عايز شغل مخصص زي منصة كاملة — يلا نشوف أقرب حاجة ليه.",
+      switchTo: (label) => `تمام، نخليها ${label}.`,
+      confirm: (label) => `فهمت إنك تقصد ${label} — صح؟`,
+      yes: "أيوه، كمّل",
+      noOther: "لأ، حاجة تانية",
+      typeOther: "مش متأكد لسه",
+      typesPrompt: "تحب نبني إيه؟ اختار من اللي تحت:",
+      unsureLine: [
+        "مفيش مشكلة، مش لازم تحدد دلوقتي.",
+        "اللاندنج صفحة واحدة بتركّز على حاجة واحدة، المتجر بيبيع منتجات، النظام بيدير شغل جوه المكان، والموقع الشخصي بيعرض شغلك.",
+        "اختار الأقرب ليك:",
+      ],
+      noUnderstand: "معلش مفهمتش قصدك. اختار من اللي تحت وأنا أكمّل معاك:",
+      reviewHint: "اختار «ابعت الطلب» أو «أعدّل البيانات» من تحت.",
+      qRetry: " (اختار من اللي تحت، أو اكتب اللي تحبه)",
+      gotIt: (v) => `تمام، ${v} — خدتها في الحسبان.`,
+      priceAll: "السعر بيعتمد على نوع الشغل: صفحة لاندنج تبدأ من 2,500 ج، متجر 6,500 ج، نظام إدارة 15,000 ج، والموقع الشخصي بيتحدد حسب حجمه.",
+      payLine: "الدفع 50% مقدم والباقي عند التسليم، بإنستاباي أو فودافون كاش أو تحويل بنكي. وبره مصر باي بال أو بايونير بعد ما نتفق.",
+      revLine: "فيه جولتين تعديل مجانيين على الشغل المتفق عليه، وأي تعديلات بعد كده بالاتفاق.",
+      langLine: "أيوه، كل حاجة بتتعمل عربي وإنجليزي من الأول (مش ترجمة ملزوقة)، والاتجاه بيتظبط RTL.",
+      supportLine: "الصيانة 150 ج/ساعة (أقل من ساعة بيتحسب ساعة)، أو ضمن باقة شهرية من 500 ج/شهر. التعديلين الأولين بعد التسليم مجانيين.",
+      st: { on: "أونلاين · الرد في أقل من 24 ساعة", think: "بيفكر…", type: "بيكتب…" },
       errName: "اكتب اسمك بالحروف الأول",
       errPhone: "الرقم شكله مش مظبوط. اكتبه بالأرقام زي 01012345678.",
       back: "رجوع",
@@ -451,6 +475,30 @@
       copyBtn: "Copy request",
       restartMsg: "Okay, starting over. What would you like to build?",
       help: "Shall we start? Pick one below.",
+      ackType: (label) => `Got it — you want ${label}. Let's go.`,
+      ackWeak: "Got it — you need a website. Most people who say that mean a single page (landing), so I'll go with that — if you meant a store, a system or a personal site, say so and I'll switch.",
+      ackOther: "Got it — you want something custom, like a full platform. Let me show the closest work.",
+      switchTo: (label) => `Okay, let's make it ${label}.`,
+      confirm: (label) => `I read that as ${label} — right?`,
+      yes: "Yes, continue",
+      noOther: "No, something else",
+      typeOther: "Not sure yet",
+      typesPrompt: "What would you like to build? Pick one below:",
+      unsureLine: [
+        "No problem, you don't have to decide now.",
+        "A landing page is one page focused on one thing, a store sells products, a system runs the work inside the place, and a personal site shows your work.",
+        "Pick the closest:",
+      ],
+      noUnderstand: "Sorry, I didn't get that. Pick one below and I'll take it from there:",
+      reviewHint: "Pick \u201cSend request\u201d or \u201cEdit details\u201d below.",
+      qRetry: " (pick below, or type your answer)",
+      gotIt: (v) => `Got it — ${v}, noted.`,
+      priceAll: "Price depends on the type: a landing page starts at EGP 2,500, a store at 6,500, a management system at 15,000, and a personal site is priced by its size.",
+      payLine: "50% up front and the rest on delivery, by InstaPay, Vodafone Cash or bank transfer. Outside Egypt: PayPal or Payoneer, agreed first.",
+      revLine: "Two free revision rounds on the agreed work; anything after that is agreed separately.",
+      langLine: "Yes, everything is built Arabic and English from the start (not a translation layer), with proper RTL.",
+      supportLine: "Support is EGP 150/hour (1-hour minimum), or inside a monthly plan from EGP 500. The first two revisions after handover are free.",
+      st: { on: "Online \u00b7 replies within 24 hours", think: "Thinking\u2026", type: "Typing\u2026" },
       errName: "Please write your name first",
       errPhone: "That number doesn't look right. Use digits like 01012345678.",
       back: "Back",
@@ -475,7 +523,7 @@
     return fresh();
   }
   function fresh() {
-    return { step: "start", type: null, answers: [], name: "", phone: "", details: "", submitted: false, greeted: false };
+    return { step: "start", type: null, answers: [], facts: {}, asked: {}, pending: null, name: "", phone: "", details: "", submitted: false, greeted: false };
   }
   function save() {
     try {
@@ -484,7 +532,7 @@
   }
 
   /* ===== 6. عناصر الواجهة ===== */
-  let panel, msgs, form, input, launch, chipsWrap;
+  let panel, msgs, form, input, launch, chipsWrap, statusEl;
 
   function el(tag, cls, text) {
     const n = document.createElement(tag);
@@ -522,8 +570,8 @@
     av.appendChild(img);
     const who = el("div", "pa-who");
     const nm = el("b", null, t().title);
-    const st = el("span", null, t().status);
-    who.append(nm, st);
+    statusEl = el("span", null, t().status);
+    who.append(nm, statusEl);
     const tools = el("div", "pa-x");
     const langBtn = el("button", "pa-ib", t().langBtn);
     langBtn.type = "button";
@@ -589,12 +637,53 @@
     msgs.scrollTop = msgs.scrollHeight;
   }
 
+  const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  function setStatus(kind) {
+    if (!statusEl) return;
+    const map = t().st || {};
+    statusEl.textContent = map[kind] || t().status;
+  }
+
+  /* كتابة الرد حرف حرف (≤ ٧٠٠ مللي) */
+  function typeInto(node, html) {
+    if (reduceMotion) {
+      node.innerHTML = html;
+      scrollDown();
+      return Promise.resolve();
+    }
+    const plain = html;
+    const total = Math.min(700, Math.max(200, plain.length * 12));
+    const tick = 30;
+    const per = Math.max(1, Math.ceil(plain.length / (total / tick)));
+    let i = 0;
+    setStatus("type");
+    return new Promise((resolve) => {
+      const id = setInterval(() => {
+        i += per;
+        node.textContent = plain.slice(0, i);
+        scrollDown();
+        if (i >= plain.length) {
+          clearInterval(id);
+          node.innerHTML = html;
+          setStatus("on");
+          scrollDown();
+          resolve();
+        }
+      }, tick);
+    });
+  }
+
   function bubble(text, who) {
     const m = el("p", "pa-msg " + (who || "bot"));
-    m.innerHTML = text;
     msgs.appendChild(m);
     scrollDown();
-    return m;
+    if (who === "user" || reduceMotion) {
+      m.innerHTML = text;
+      scrollDown();
+      return Promise.resolve(m);
+    }
+    return typeInto(m, text).then(() => m);
   }
 
   function typing() {
@@ -617,11 +706,16 @@
       () =>
         new Promise((resolve) => {
           const ty = typing();
+          setStatus("think");
           setTimeout(() => {
             ty.remove();
-            (Array.isArray(lines) ? lines : [lines]).forEach((ln) => bubble(ln));
-            resolve();
-          }, delay == null ? 520 : delay);
+            const arr = Array.isArray(lines) ? lines : [lines];
+            (async () => {
+              for (let i = 0; i < arr.length; i++) await bubble(arr[i], "bot");
+              setStatus("on");
+              resolve();
+            })();
+          }, delay == null ? 520 : Math.min(900, delay));
         })
     );
   }
@@ -748,6 +842,14 @@
 
   function stepQuestion() {
     const qs = t().questions[S.type] || [];
+    const F = S.facts || {};
+    const skipped = [];
+    while (S.answers.length < qs.length && F[qs[S.answers.length].key] && !S.answers.some((a) => a.k === qs[S.answers.length].key)) {
+      const qk = qs[S.answers.length];
+      S.answers.push({ k: qk.key, a: F[qk.key] });
+      skipped.push(F[qk.key]);
+      save();
+    }
     const i = S.answers.length;
     if (i >= qs.length) {
       S.step = "show";
@@ -756,7 +858,13 @@
     }
     const q = qs[i];
     busy = true;
-    say(q.q).then(() => {
+    let line = q.q;
+    S.asked = S.asked || {};
+    if (S.asked[line]) line += t().qRetry;
+    S.asked[line] = true;
+    save();
+    const lines = skipped.length ? [t().gotIt(skipped.join(" · ")), line] : [line];
+    say(lines).then(() => {
       busy = false;
       chips(q.chips, (id, label) => answer(label));
     });
@@ -883,96 +991,233 @@
     });
   }
 
-  /* ===== 9. استقبال كلام المستخدم ===== */
+  /* ===== 9. فهم الكلام الحر والرد عليه ===== */
+  const TYPE_WORDS = [
+    ["portfolio", ["موقع شخصي", "سايت شخصي", "بورتفوليو", "بورتفولیو", "portfolio", "personal site", "personal website", "سيرة ذاتية", "سيرتي الذاتية", "cv", "resume"]],
+    ["support", ["تعديل", "أعدل", "اعدل", "أعدّل", "صيانة", "أصلح", "اصلح", "تصليح", "fix", "maintain", "maintenance", "support", "عندي موقع", "موقع موجود", "موقع شغال", "موقع قديم"]],
+    ["store", ["متجر", "ستور", "شوب", "store", "shop", "e-commerce", "ecommerce", "سلة", "cart", "طلبات أونلاين", "بيع منتجات"]],
+    ["system", ["نظام", "سيستم", "system", "لوحة تحكم", "داشبورد", "dashboard", "إدارة", "ادارة", "حضور", "attendance", "مخزون", "inventory", "crm", "فواتير"]],
+    ["other", ["شابكة", "شبكة", "منصة", "platform", "تطبيق", "app"]],
+    ["landing", ["لاندنج", "لاندينج", "landing", "صفحة", "صفحه", "page", "موقع", "سايت", "site", "website", "ويب سايت", "web"]],
+  ];
+  const UNSURE_WORDS = ["مش متأكد", "مش متاكد", "مش متأكدة", "مش عارف", "مش عارفه", "مش عارفة", "محتار", "مش فاهم", "not sure", "dont know", "don't know", "no idea", "no clue"];
+  const CATS = [
+    ["أكل وحلويات", ["حلويات", "حلواني", "كيك", "مخبوزات", "أكل", "اكل", "مطعم", "طعام", "sweets", "cake", "food", "bakery", "restaurant"]],
+    ["ملابس وأحذية", ["ملابس", "هدوم", "أحذية", "احذية", "جزم", "شنط", "clothing", "clothes", "shoes", "bags", "fashion"]],
+    ["مستحضرات تجميل", ["مستحضرات", "تجميل", "مكياج", "عطور", "beauty", "makeup", "cosmetics", "perfume"]],
+    ["إلكترونيات", ["إلكترونيات", "الكترونيات", "موبايلات", "لابتوب", "electronics", "phones", "laptops"]],
+  ];
+  const INTENT_WORDS = {
+    price: ["بكام", "بكم", "السعر", "سعر", "تكلفة", "كام جنيه", "كام ج", "price", "cost", "how much"],
+    time: ["مدة", "امتى", "متى", "تسليم", "وقت", "how long", "delivery", "timeline", "هيخلص", "يخلص"],
+    pay: ["دفع", "مقدم", "فودافون", "انستاباي", "إنستاباي", "تحويل", "pay", "deposit", "instapay", "فيزا"],
+    rev: ["تعديلات", "تغيير", "revision", "changes"],
+    lang: ["انجليزي", "إنجليزي", "لغتين", "english", "bilingual"],
+    support: ["صيانة", "دعم", "متابعة", "maintenance"],
+    works: ["أعمال", "اعمال", "بورتفوليو", "portfolio", "examples", "معرض أعمال"],
+    wa: ["واتساب", "whatsapp", "رقم", "تكلم", "اتكلم", "call"],
+    who: ["مين احمد", "مين أحمد", "who is", "about ahmed"],
+    thanks: ["شكرا", "شكرًا", "تسلم", "thanks", "thank you", "ok", "okay", "تمام", "اوك", "أوك"],
+    hi: ["السلام عليكم", "السلام", "اهلا", "أهلا", "هاي", "hello", "hi", "hey"],
+  };
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function detectType(text) {
+    const s = " " + text.toLowerCase() + " ";
+    if (UNSURE_WORDS.some((w) => s.includes(w))) return { id: "unsure", weak: false };
+    for (let i = 0; i < TYPE_WORDS.length; i++) {
+      const id = TYPE_WORDS[i][0];
+      if (TYPE_WORDS[i][1].some((w) => s.includes(w))) {
+        const weak = id === "landing" && !/لاندنج|لاندينج|landing|صفحة|صفحه|page|ويب|website/.test(s);
+        return { id: id, weak: weak };
+      }
+    }
+    return null;
+  }
+
+  function detectAll(text) {
+    const s = " " + text.toLowerCase().trim() + " ";
+    const set = new Set();
+    Object.keys(INTENT_WORDS).forEach((k) => {
+      if (k === "thanks" || k === "hi") return;
+      if (INTENT_WORDS[k].some((w) => s.includes(w))) set.add(k);
+    });
+    const bare = text.trim().toLowerCase().replace(/[!.,؟?\s]+/g, "");
+    if (/^(تمام|شكرا|شكرًا|تسلم|اوك|أوك|ok|okay|thanks|thankyou|thankyouverymuch)$/.test(bare)) set.add("thanks");
+    if (/^(السلامعليكم|السلام|اهلا|أهلا|هاي|hello|hi|hey)$/.test(bare)) set.add("hi");
+    return set;
+  }
+
+  function extractFacts(text, F) {
+    const s = " " + text.toLowerCase() + " ";
+    const has = (arr) => arr.some((w) => s.includes(w));
+    if (!F.product) for (let i = 0; i < CATS.length; i++) if (has(CATS[i][1])) { F.product = CATS[i][0]; break; }
+    if (!F.lang) {
+      if (has(["عربي وإنجليزي", "عربي وانجليزي", "لغتين", "انجليزي", "إنجليزي", "english", "bilingual"])) F.lang = lang === "ar" ? "عربي وإنجليزي" : "Arabic and English";
+      else if (has(["عربي بس", "بالعربي", "arabic only"])) F.lang = lang === "ar" ? "عربي بس" : "Arabic only";
+    }
+    const m = s.match(/(\d{1,4})\s*(منتج|منتجات|صنف|أصناف|product|products)/);
+    if (m && !F.count) {
+      const n = parseInt(m[1], 10);
+      F.count = n < 10 ? (lang === "ar" ? "أقل من 10" : "Under 10") : n <= 30 ? (lang === "ar" ? "من 10 لـ 30" : "10 to 30") : lang === "ar" ? "أكتر من 30" : "Over 30";
+    }
+    if (!F.for) {
+      if (has(["حضانة", "مدرسة", "school", "nursery"])) F.for = lang === "ar" ? "حضانة أو مدرسة" : "Nursery or school";
+      else if (has(["عيادة", "clinic"])) F.for = lang === "ar" ? "عيادة" : "Clinic";
+      else if (has(["محل", "مخزن", "store room"])) F.for = lang === "ar" ? "محل أو مخزن" : "Shop or store room";
+      else if (has(["شركة", "company"])) F.for = lang === "ar" ? "شركة" : "Company";
+    }
+    const b = s.match(/(\d{3,6})\s*(ج|جنيه|egp|pounds?)/);
+    if (b && !F.budget) F.budget = b[1];
+    return F;
+  }
+
+  function priceAnswers() {
+    if (!S.type) return [t().priceAll];
+    const p = PRICE[S.type] || PRICE.other;
+    return p.custom ? [priceLine()] : [priceLine(), t().priceNote];
+  }
+
+  function daysAnswer() {
+    const p = PRICE[S.type] || PRICE.landing;
+    return t().daysLabel(p.days[lang]) + (lang === "ar" ? " من أول الموافقة على العرض." : " from approving the quote.");
+  }
+
+  function quickFacts(intents) {
+    const out = [];
+    if (intents.has("price")) out.push(priceAnswers()[0]);
+    if (intents.has("time")) out.push(daysAnswer());
+    return out;
+  }
+
+  function startWithType(id, intents, weak) {
+    const prev = S.type;
+    S.type = id;
+    S.answers = [];
+    S.step = "q";
+    S.pending = null;
+    save();
+    const label = typeLabel(id);
+    const ack = prev && prev !== id ? t().switchTo(label) : weak ? t().ackWeak : id === "other" ? t().ackOther : t().ackType(label);
+    const lines = [ack].concat(intents && intents.size ? quickFacts(intents) : []);
+    return say(lines).then(() => runStep());
+  }
+
+  function confirmType(id) {
+    S.pending = id;
+    S.step = "confirm";
+    save();
+    clearChips();
+    busy = true;
+    return say(t().confirm(id === "other" ? t().typeOther : typeLabel(id))).then(() => {
+      busy = false;
+      chips(
+        [
+          ["__yes", t().yes],
+          ["__other", t().noOther],
+        ],
+        (pick) => {
+          if (pick === "__other") {
+            S.step = "start";
+            S.pending = null;
+            save();
+            return offerTypes(t().typesPrompt);
+          }
+          startWithType(id, null);
+        }
+      );
+    });
+  }
+
+  function offerTypes(msg) {
+    clearChips();
+    busy = true;
+    return say(msg).then(() => {
+      busy = false;
+      chips(t().types, (id) => pickType(id));
+    });
+  }
+
+  function reshowChips() {
+    if (S.step === "q") {
+      const qs = t().questions[S.type] || [];
+      const cur = qs[S.answers.length];
+      if (cur) return chips(cur.chips, (id, label) => answer(label));
+    }
+    if (S.step === "start" || S.step === "confirm") return chips(t().types, (id) => pickType(id));
+  }
+
   function onUserText(text) {
     bubble(escapeHtml(text), "user");
-    const intent = detect(text);
-    if (intent && S.step !== "done") {
-      replyIntent(intent);
-      return;
-    }
-    const st = S.step;
-    if (st === "name") {
-      if (text.replace(/[^\p{L}\s]/gu, "").trim().length < 2) return say(t().errName);
-      S.name = text.slice(0, 60);
-      S.step = "phone";
-      save();
-      return say(t().askPhone).then(() => {
-        stepPhone();
-        input.focus();
-      });
-    }
-    if (st === "phone") {
-      const digits = text.replace(/[^\d+]/g, "");
-      if (digits.replace(/\D/g, "").length < 9) return say(t().errPhone);
-      S.phone = text.slice(0, 24);
-      S.step = "details";
-      save();
-      return say(t().askDetails).then(() => {
-        stepDetails();
-        input.focus();
-      });
-    }
-    if (st === "details") {
-      S.details = text.slice(0, 500);
-      S.step = "review";
-      save();
-      return runStep();
-    }
-    if (st === "done") {
+    const hit = detectType(text);
+    const intents = detectAll(text);
+    S.facts = extractFacts(text, S.facts || {});
+    save();
+
+    if (S.step === "done") {
       return say(lang === "ar" ? "تمام، أحمد هيوصله طلبك. لو عندك حاجة تانية اسألني." : "Got it. Ahmed has your request. Ask me anything else.");
     }
-    // أي خطوة تانية: نرجّعه للسؤال
-    say(t().help).then(() => runStep());
+
+    if (hit && hit.id === "unsure") return offerTypes(t().unsureLine);
+
+    if (hit && hit.id !== "unsure") {
+      const switching = S.type && S.type !== hit.id;
+      if (!S.type || switching || S.step === "confirm") {
+        return startWithType(hit.id, intents, hit.weak && S.step !== "q");
+      }
+    }
+
+    if (intents.size) return replyIntents(intents);
+
+    const st = S.step;
+    if (st === "q") {
+      const qs = t().questions[S.type] || [];
+      S.answers.push({ k: (qs[S.answers.length] || {}).key || "", a: text.slice(0, 80) });
+      save();
+      if (S.answers.length >= qs.length) {
+        S.step = "show";
+        save();
+        return runStep();
+      }
+      return stepQuestion();
+    }
+    if (st === "start") return offerTypes(t().noUnderstand);
+    if (st === "review") return say(t().reviewHint);
+    if (st === "confirm") return confirmType(S.pending || "landing");
+    return say(t().help);
   }
 
   function detect(text) {
-    const s = text.toLowerCase();
-    const has = (...w) => w.some((x) => s.includes(x));
-    if (has("بكام", "السعر", "سعر", "كام", "price", "cost", "how much")) return "price";
-    if (has("مدة", "امتى", "متى", "تسليم", "وقت", "how long", "delivery", "time")) return "time";
-    if (has("دفع", "مقدم", "فودافون", "انستاباي", "إنستاباي", "تحويل", "pay", "deposit", "instapay")) return "pay";
-    if (has("تعديل", "تعديلات", "تغيير", "revision", "changes")) return "rev";
-    if (has("انجليزي", "إنجليزي", "لغتين", "english", "bilingual")) return "lang";
-    if (has("صيانة", "دعم", "متابعة", "support", "maintenance")) return "support";
-    if (has("أعمال", "اعمال", "شغل", "بورتفوليو", "work", "portfolio", "examples")) return "works";
-    if (has("واتساب", "whatsapp", "رقم", "تكلم", "اتكلم", "call")) return "wa";
-    if (has("مين احمد", "مين أحمد", "who is", "about ahmed")) return "who";
-    if (has("شكرا", "شكرًا", "تمام", "اوك", "أوك", "thanks", "ok", "okay")) return "thanks";
-    if (has("السلام", "اهلا", "أهلا", "هاي", "hello", "hi ")) return "hi";
-    return null;
+    const set = detectAll(text);
+    return set.size ? Array.from(set)[0] : null;
+  }
+
+  function replyIntents(set) {
+    const lines = [];
+    if (set.has("price")) lines.push.apply(lines, priceAnswers());
+    if (set.has("time")) lines.push(daysAnswer());
+    if (set.has("pay")) lines.push(t().payLine);
+    if (set.has("rev")) lines.push(t().revLine);
+    if (set.has("lang")) lines.push(t().langLine);
+    if (set.has("support")) lines.push(t().supportLine);
+    const rest = ["works", "wa", "who", "thanks", "hi"].filter((k) => set.has(k));
+    if (lines.length) {
+      return say(lines).then(() => {
+        if (rest.length) return replyIntent(rest[0]);
+        if (set.has("price") && !S.type) return offerTypes(t().typesPrompt);
+        reshowChips();
+      });
+    }
+    return replyIntent(rest[0] || "hi");
   }
 
   function replyIntent(kind) {
     const ar = lang === "ar";
-    if (kind === "price") {
-      if (!S.type) {
-        return say(ar ? "السعر بيعتمد على نوع الشغل. تبدأ من 2,500 ج لصفحة اللاندنج، 6,500 ج للمتجر، و15,000 ج للنظام. عايز نبني إيه؟" : "It depends on the type. From EGP 2,500 for a landing page, 6,500 for a store, 15,000 for a system. What do you want to build?").then(() => runStep());
-      }
-      return say(priceLine() + (PRICE[S.type] && PRICE[S.type].custom ? "" : "\n" + t().priceNote)).then(() => {
-        if (chipsWrap.hidden) runStep();
-      });
-    }
-    if (kind === "time") {
-      const p = PRICE[S.type] || PRICE.landing;
-      return say(t().daysLabel(p.days[lang]) + (ar ? " من أول الموافقة على العرض." : " from approving the quote."));
-    }
-    if (kind === "pay") {
-      return say(
-        ar
-          ? "الدفع 50% مقدم والباقي عند التسليم، بإنستاباي أو فودافون كاش أو تحويل بنكي. وبره مصر باي بال أو بايونير بعد ما نتفق."
-          : "50% up front and the rest on delivery, by InstaPay, Vodafone Cash or bank transfer. Outside Egypt: PayPal or Payoneer, agreed first."
-      );
-    }
-    if (kind === "rev") {
-      return say(ar ? "فيه جولتين تعديل مجانيين على الشغل المتفق عليه، وأي تعديلات بعد كده بالاتفاق." : "Two free revision rounds on the agreed work; anything after that is agreed separately.");
-    }
-    if (kind === "lang") {
-      return say(ar ? "أيوه، كل حاجة بتتعمل عربي وإنجليزي من الأول (مش ترجمة ملزوقة)، والاتجاه بيتظبط RTL." : "Yes, everything is built Arabic and English from the start (not a translation layer), with proper RTL.");
-    }
-    if (kind === "support") {
-      return say(ar ? "الصيانة 150 ج/ساعة (أقل من ساعة بيتحسب ساعة)، أو ضمن باقة شهرية من 500 ج/شهر. التعديلين الأولين بعد التسليم مجانيين." : "Support is EGP 150/hour (1-hour minimum), or inside a monthly plan from EGP 500. The first two revisions after handover are free.");
-    }
     if (kind === "works") {
       return say(ar ? "دي أعمال حقيقية تقدر تفتحها وتجربها:" : "These are real projects you can open and try:").then(() => {
         (WORKS[S.type] || WORKS.other).slice(0, 2).forEach(card);
@@ -998,19 +1243,12 @@
       );
     }
     if (kind === "thanks") {
-      return say(ar ? "العفو. لو عايز نكمّل، اختار نوع الشغل من تحت." : "Anytime. Pick the type of work below if you want to continue.").then(() => {
-        if (chipsWrap.hidden) runStep();
-      });
+      return say(ar ? "العفو. لو عايز نكمّل، اختار نوع الشغل من تحت." : "Anytime. Pick the type of work below if you want to continue.").then(() => reshowChips());
     }
     if (kind === "hi") {
-      return say(ar ? "أهلاً بيك، عايز نبني إيه؟" : "Hey, what would you like to build?").then(() => {
-        if (chipsWrap.hidden) runStep();
-      });
+      return say(ar ? "أهلاً بيك، عايز نبني إيه؟" : "Hey, what would you like to build?").then(() => reshowChips());
     }
-  }
-
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    return say(ar ? "تحب نبدأ؟ اختار من اللي تحت." : "Shall we start? Pick one below.");
   }
 
   /* ===== 10. إرسال الطلب ===== */

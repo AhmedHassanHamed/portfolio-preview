@@ -450,3 +450,25 @@ body.pa-on .wa-float {
   margin-top: 2px;
   font-size: 0.86rem;
 }
+
+/* ===== حياة بسيطة في الواجهة ===== */
+@keyframes paBreath {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(122, 162, 255, 0.35); transform: scale(1); }
+  50% { box-shadow: 0 0 0 6px rgba(122, 162, 255, 0); transform: scale(1.04); }
+}
+@keyframes paIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes paDot {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+.pa-av { animation: paBreath 3.8s ease-in-out infinite; }
+.pa-who span { animation: paDot 3s ease-in-out infinite; }
+.pa-msg { animation: paIn 0.32s ease both; }
+.pa-card { animation: paIn 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+.pa-chips { animation: paIn 0.3s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .pa-av, .pa-who span, .pa-msg, .pa-card, .pa-chips { animation: none !important; }
+}
